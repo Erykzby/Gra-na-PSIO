@@ -1,23 +1,23 @@
 package obiekty.bronie;
 
-import java.io.Serializable;
-
 import core.Settings;
 import istoty.Gracz;
 import istoty.Istota;
 
-public abstract class Bron implements Serializable{//Narazie łatwiej będzie jeśli jeszcze nie będzie dziedziczyć po Obiekcie
+import java.io.Serializable;
+
+public abstract class Bron implements Serializable {//Narazie łatwiej będzie jeśli jeszcze nie będzie dziedziczyć po Obiekcie
     protected int czasOdnowienia;
     protected double predkoscPocisku;
 
-    protected Bron(int czasOdnowienia, double predkoscPocisku){
-        this.czasOdnowienia=czasOdnowienia;
-        this.predkoscPocisku=predkoscPocisku;
+    protected Bron(int czasOdnowienia, double predkoscPocisku) {
+        this.czasOdnowienia = czasOdnowienia;
+        this.predkoscPocisku = predkoscPocisku;
     }
-    
+
     //Tworzenie i zwracanie pocisku
-    protected Pocisk strzelaj(Istota strzelajacy, double celX, double celY, double predkosc){
-        Pocisk pocisk=new Pocisk(
+    protected Pocisk strzelaj(Istota strzelajacy, double celX, double celY, double predkosc) {
+        Pocisk pocisk = new Pocisk(
                 strzelajacy.getsrodekX(),
                 strzelajacy.getsrodekY(),
                 Settings.Pocisk.SZEROKOSC,

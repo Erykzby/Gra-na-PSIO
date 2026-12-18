@@ -1,8 +1,8 @@
 package obiekty.bronie;
 
-import java.io.Serializable;
-
 import istoty.Istota;
+
+import java.io.Serializable;
 
 //Główny interfejs wzorca Strategia:
 public interface StrategiaAtaku extends Serializable {

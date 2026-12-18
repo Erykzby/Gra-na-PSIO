@@ -1,12 +1,12 @@
-import javax.swing.*;
-
 import core.Mapa;
 
-public class Main{
-    public void main(){
+import javax.swing.*;
+
+public class Main {
+    void main() {
         JFrame window = new JFrame("Mateusz");//Tworzenie okna gry
         window.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);//Konieczna linia, żeby po zamknięciu okna program na pewno się skończył
-        
+
         Mapa mapa = new Mapa();
 
         window.add(mapa);//Wstawianie panelu do

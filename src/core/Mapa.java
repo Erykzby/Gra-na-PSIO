@@ -1,23 +1,21 @@
 package core;
 
-import java.awt.*;
-import javax.swing.*;
-import java.awt.Rectangle;
-import javax.swing.JOptionPane;
-
 import istoty.Gracz;
 import istoty.Przeciwnik;
 import obiekty.bronie.Pistolet;
 import obiekty.bronie.Pocisk;
 
+import javax.swing.*;
+import java.awt.*;
 import java.util.ArrayList;
 
 public class Mapa extends JPanel {
     protected Gracz gracz;//mozna się zastanowic czy po tej mapie faktycznie jest sens dziedziczyc i czy nie zmienic jej pol na private. Faktycznie sensowniej jest mieć zawieranie.
-    private ArrayList<Pocisk> pociski = new ArrayList<>();
-    private ArrayList<Przeciwnik> przeciwnicy = new ArrayList<>();
-    private Timer timer;
-    private UIGracza UI;
+    private final ArrayList<Pocisk> pociski = new ArrayList<>();
+    private final ArrayList<Przeciwnik> przeciwnicy = new ArrayList<>();
+    private final Timer timer;
+    private final UIGracza UI;
+
     public Mapa() {
         //rozmiar i kolor tła mapy:
         this.setPreferredSize(new Dimension(Settings.Mapa.SZEROKOSC, Settings.Mapa.WYSOKOSC));
@@ -31,16 +29,16 @@ public class Mapa extends JPanel {
 
 
         //Na potrzeby pierwszych implementacji -> przeciwnik stojący w miejscu: (moc=10, broń=Pistolet)
-        for(int i = 0; i < 2; i++){
-        przeciwnicy.add(new Przeciwnik(
-                400+i*50,
-                200,
-                Settings.Gunner.ROZMIAR,
-                Settings.Gunner.ROZMIAR,
-                10,
-                new Pistolet(),//Wypróbujcie oba warianty - Pistolet i Snajperkę. W przyszłości dla bossa będzie można użyć tej strategii, żeby np. dynamicznie przełączać się między atakami
-                10
-        ));
+        for (int i = 0; i < 2; i++) {
+            przeciwnicy.add(new Przeciwnik(
+                    400 + i * 50,
+                    200,
+                    Settings.Gunner.ROZMIAR,
+                    Settings.Gunner.ROZMIAR,
+                    10,
+                    new Pistolet(),//Wypróbujcie oba warianty - Pistolet i Snajperkę. W przyszłości dla bossa będzie można użyć tej strategii, żeby np. dynamicznie przełączać się między atakami
+                    10
+            ));
         }
 
         //mapa (i gracz!) odbiera zdarzenia z klawiatury i myszy
@@ -74,28 +72,28 @@ public class Mapa extends JPanel {
 
     public void update() {
 
-        if(gracz.CzyZyje && przeciwnicy.size() > 0) {//pętla korekt ruchu przeciwnika
+        if (gracz.CzyZyje && przeciwnicy.size() > 0) {//pętla korekt ruchu przeciwnika
             for (int i = 0; i < przeciwnicy.size(); i++) {
-                int ruchprzeciwnika[] = KolizjezMapa(przeciwnicy.get(i).truch(),przeciwnicy.get(i).getpx(), przeciwnicy.get(i).getpy(), Settings.Gunner.ROZMIAR, Settings.Gunner.ROZMIAR );
+                int[] ruchprzeciwnika = KolizjezMapa(przeciwnicy.get(i).truch(), przeciwnicy.get(i).getpx(), przeciwnicy.get(i).getpy(), Settings.Gunner.ROZMIAR, Settings.Gunner.ROZMIAR);
 
                 //pętla sprawdzająca czy przeciwnik nie wejdzie w swoim ruchu w żadnego innego przeciwnika (z użyciem biblioteki rectangle co ułatwia sprawdzanie kolizji do jednej metody)
                 for (int j = 0; j < przeciwnicy.size(); j++) {
                     if (i != j) {
-                        ruchprzeciwnika = KolizjeObiektow(przeciwnicy.get(i).getHitbox(), przeciwnicy.get(j).getHitbox(), przeciwnicy.get(i).getpx(),przeciwnicy.get(i).getpy(), ruchprzeciwnika );
+                        ruchprzeciwnika = KolizjeObiektow(przeciwnicy.get(i).getHitbox(), przeciwnicy.get(j).getHitbox(), przeciwnicy.get(i).getpx(), przeciwnicy.get(i).getpy(), ruchprzeciwnika);
                     }
                 }
                 //sprawdzanie czy przeciwnik nie wejdzie w swoim ruchu w gracza (może warto to wywalić do osobnej metody, bo często się to powtarza)
-                ruchprzeciwnika = KolizjeObiektow(przeciwnicy.get(i).getHitbox(), gracz.getHitbox(), przeciwnicy.get(i).getpx(),przeciwnicy.get(i).getpy(), ruchprzeciwnika );
+                ruchprzeciwnika = KolizjeObiektow(przeciwnicy.get(i).getHitbox(), gracz.getHitbox(), przeciwnicy.get(i).getpx(), przeciwnicy.get(i).getpy(), ruchprzeciwnika);
                 przeciwnicy.get(i).update(ruchprzeciwnika);
             }
             //korekty ruchu gracza
             //sprawdzanie czy gracz nie zamierza wyjść poza mapę
-            int ruchgracza[] = KolizjezMapa(gracz.truch(),gracz.getgx(), gracz.getgy(), Settings.Gracz.ROZMIAR, Settings.Gracz.ROZMIAR);
+            int[] ruchgracza = KolizjezMapa(gracz.truch(), gracz.getgx(), gracz.getgy(), Settings.Gracz.ROZMIAR, Settings.Gracz.ROZMIAR);
 
             //pętla sprawdzający czy gracz nie wejdzie w swoim ruchu w żadnego przeciwnika
 
             for (int j = 0; j < przeciwnicy.size(); j++) {
-                ruchgracza = KolizjeObiektow(gracz.getHitbox(), przeciwnicy.get(j).getHitbox(),gracz.getgx(),gracz.getgy(), ruchgracza  );
+                ruchgracza = KolizjeObiektow(gracz.getHitbox(), przeciwnicy.get(j).getHitbox(), gracz.getgx(), gracz.getgy(), ruchgracza);
             }
 
             gracz.update(ruchgracza);
@@ -135,15 +133,13 @@ public class Mapa extends JPanel {
             }
             UI.aktualizuj(gracz.GetHP());
 
-        }
-        else if(!gracz.CzyZyje){
+        } else if (!gracz.CzyZyje) {
 
             timer.stop();
-            JOptionPane.showMessageDialog(null , "Game Over, you died");
-        }
-        else {
+            JOptionPane.showMessageDialog(null, "Game Over, you died");
+        } else {
             timer.stop();
-            JOptionPane.showMessageDialog(null , "You won");
+            JOptionPane.showMessageDialog(null, "You won");
         }
     }
 
@@ -165,8 +161,9 @@ public class Mapa extends JPanel {
             }
         }
     }
-    private int[] KolizjezMapa(int[] truch,int pozycjax,int pozycjay, int wymiaryx, int wymiaryy ){
-        int korektaruchu[] = truch;
+
+    private int[] KolizjezMapa(int[] truch, int pozycjax, int pozycjay, int wymiaryx, int wymiaryy) {
+        int[] korektaruchu = truch;
 
         if (pozycjay <= 0 && korektaruchu[1] < 0) {
             korektaruchu[1] = 0;
@@ -182,14 +179,15 @@ public class Mapa extends JPanel {
         }
         return korektaruchu;
     }
-    private int[] KolizjeObiektow(Rectangle Kolizjant, Rectangle Kolizjowany,int pozycjax, int pozycjay,int truch[] ){
-        int korektaruchu[] = truch;
-        Kolizjant.setLocation( pozycjax + korektaruchu[0], pozycjay);
+
+    private int[] KolizjeObiektow(Rectangle Kolizjant, Rectangle Kolizjowany, int pozycjax, int pozycjay, int[] truch) {
+        int[] korektaruchu = truch;
+        Kolizjant.setLocation(pozycjax + korektaruchu[0], pozycjay);
         if (Kolizjant.intersects(Kolizjowany)) {
             korektaruchu[0] = 0;
         }
-        Kolizjant.setLocation( pozycjax, pozycjay);
-        Kolizjant.setLocation(pozycjax,pozycjay + korektaruchu[1]);
+        Kolizjant.setLocation(pozycjax, pozycjay);
+        Kolizjant.setLocation(pozycjax, pozycjay + korektaruchu[1]);
         if (Kolizjant.intersects(Kolizjowany)) {
             korektaruchu[1] = 0;
         }

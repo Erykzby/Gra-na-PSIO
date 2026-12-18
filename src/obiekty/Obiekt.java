@@ -1,8 +1,8 @@
 package obiekty;
 
-import java.awt.*;
-
 import core.ObiektZPozycjaNaMapie;
+
+import java.awt.*;
 
 public abstract class Obiekt implements ObiektZPozycjaNaMapie {
     protected double x;
@@ -10,7 +10,7 @@ public abstract class Obiekt implements ObiektZPozycjaNaMapie {
     protected int szerokosc;
     protected int dlugosc;
 
-    public Obiekt(double x, double y, int szerokosc, int dlugosc){
+    public Obiekt(double x, double y, int szerokosc, int dlugosc) {
         this.x = x;
         this.y = y;
         this.szerokosc = szerokosc;
@@ -18,14 +18,15 @@ public abstract class Obiekt implements ObiektZPozycjaNaMapie {
     }
 
     public abstract void update();
+
     // metody rysujące przyjmują tylko int, więc trzeba odpowiednio rzutować double na int w klasach dziedziczących
     public abstract void rysuj(Graphics g);
 
-    public double getsrodekX(){
+    public double getsrodekX() {
         return this.x + this.szerokosc / 2;
     }
 
-    public double getsrodekY(){
+    public double getsrodekY() {
         return this.y + this.dlugosc / 2;
     }
 

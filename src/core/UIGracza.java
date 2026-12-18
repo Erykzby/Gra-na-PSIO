@@ -1,11 +1,11 @@
 package core;
-import java.awt.*;
+
 import javax.swing.*;
+import java.awt.*;
 
-import istoty.Gracz;
+public class UIGracza extends JPanel {
+    private final JLabel HPGracza;
 
-public class UIGracza extends JPanel{
-    private JLabel HPGracza;
     public UIGracza(int hpgracza) {
 
         setLayout(new BorderLayout()); // potrzebne by mieć kontrolę nad tym gdzie będą się znajdowały poszczegółne elementy UI
@@ -19,7 +19,8 @@ public class UIGracza extends JPanel{
         aktualizuj(hpgracza);
 
     }
-    public void aktualizuj( int hpgracza) {
+
+    public void aktualizuj(int hpgracza) {
         int g = hpgracza;
         HPGracza.setText("HP: " + g);
     }
