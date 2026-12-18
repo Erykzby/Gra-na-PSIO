@@ -1,17 +1,29 @@
 package obiekty.bronie;
-import java.awt.*;
 
 import core.Settings;
 import obiekty.Obiekt;
 
+import java.awt.*;
+
 public class Pocisk extends Obiekt {//Na diagramie tak nie jest, ale jest to przydatne
+    private final boolean wystrzelonyPrzezGracza;
     protected double pociskPredkosc;
     protected boolean czyAktywny;//czy pocisk jest aktywny (na mapie) i nadal ma być rysowany
     protected double kursorX;
     protected double kursorY;
     protected double pociskPredkoscX;//składowe prędkości
     protected double pociskPredkoscY;
-    private final boolean wystrzelonyPrzezGracza; 
+
+    public Pocisk(double x, double y, int szerokosc, int dlugosc, double kursorX, double kursorY, boolean wystrzelonyPrzezGracza) {
+        super(x, y, szerokosc, dlugosc);
+        this.pociskPredkosc = Settings.Pocisk.PREDKOSC;
+        this.czyAktywny = true;
+        this.kursorY = kursorY;
+        this.kursorX = kursorX;
+        this.wystrzelonyPrzezGracza = wystrzelonyPrzezGracza;
+        przeliczPredkoscSkladowe();
+        //Dzięki temu pocisk leci w wycelowanym kierunku ze stałą prędkością
+    }
 
     //Wyznacza składowe prędkości X i Y na podstawie aktualnej prędkości oraz kierunku do celu
     private void przeliczPredkoscSkladowe() {
@@ -25,20 +37,9 @@ public class Pocisk extends Obiekt {//Na diagramie tak nie jest, ale jest to prz
         }
     }
 
-    public double getdlugosc(double x1, double y1, double x2, double y2){
-        return Math.sqrt((x2-x1)*(x2-x1) + (y2-y1)*(y2-y1));
+    public double getdlugosc(double x1, double y1, double x2, double y2) {
+        return Math.sqrt((x2 - x1) * (x2 - x1) + (y2 - y1) * (y2 - y1));
 
-    }
-
-    public Pocisk(double x, double y, int szerokosc, int dlugosc, double kursorX, double kursorY, boolean wystrzelonyPrzezGracza){
-        super(x, y, szerokosc, dlugosc);
-        this.pociskPredkosc = Settings.Pocisk.PREDKOSC;
-        this.czyAktywny = true;
-        this.kursorY = kursorY;
-        this.kursorX = kursorX;
-        this.wystrzelonyPrzezGracza = wystrzelonyPrzezGracza;
-        przeliczPredkoscSkladowe();
-        //Dzięki temu pocisk leci w wycelowanym kierunku ze stałą prędkością
     }
 
     //Metoda potrzebna, aby poszczególne bronie mogły ustawić własną prędkość pocisku. Trzeba przeliczyć wszystko od nowa
@@ -57,15 +58,15 @@ public class Pocisk extends Obiekt {//Na diagramie tak nie jest, ale jest to prz
     @Override
     public void rysuj(Graphics g) {
         g.setColor(Color.BLACK);
-        g.fillOval((int) this.x, (int)this.y, this.szerokosc, this.dlugosc);
+        g.fillOval((int) this.x, (int) this.y, this.szerokosc, this.dlugosc);
     }
 
     public boolean getczyAktywny() {
         return czyAktywny;
     }
 
-    public void setCzyAktywny(boolean czyAktywny) { 
-        this.czyAktywny = czyAktywny; 
+    public void setCzyAktywny(boolean czyAktywny) {
+        this.czyAktywny = czyAktywny;
     }
 
     public boolean czyWystrzelonyPrzezGracza() {

@@ -9,6 +9,7 @@ import istoty.Przeciwnik;
 import obiekty.bronie.Pistolet;
 import obiekty.bronie.Pocisk;
 
+
 public class Mapa extends JPanel {
     protected Gracz gracz;
     private ArrayList<Pocisk> pociski = new ArrayList<>();
@@ -18,6 +19,7 @@ public class Mapa extends JPanel {
     private Timer timer;
     private UIGracza UI;
 
+
     public Mapa() {
         this.setPreferredSize(new Dimension(Settings.Mapa.SZEROKOSC, Settings.Mapa.WYSOKOSC));
         this.setBackground(Color.LIGHT_GRAY);
@@ -26,7 +28,9 @@ public class Mapa extends JPanel {
         gracz = new Gracz(200, 200, Settings.Gracz.ROZMIAR, Settings.Gracz.ROZMIAR, Settings.Gracz.PREDKOSC, Settings.Gracz.MAX_HP, new Pistolet());
 
         UI = new UIGracza(gracz.GetHP());
+
         this.add(UI, BorderLayout.CENTER);
+
 
         for (int i = 0; i < 2; i++) {
             przeciwnicy.add(new Przeciwnik(
@@ -35,7 +39,9 @@ public class Mapa extends JPanel {
                     Settings.Gunner.ROZMIAR,
                     Settings.Gunner.ROZMIAR,
                     10,
+
                     new Pistolet(),
+
                     10
             ));
         }
@@ -58,8 +64,10 @@ public class Mapa extends JPanel {
     }
 
     public void update() {
+
         if(gracz.CzyZyje && przeciwnicy.size() > 0) {//pętla korekt ruchu przeciwnika
             silnikfizyczny.update(gracz, przeciwnicy);
+
             Pocisk p = gracz.pobierzPociskDoWystrzelenia();
             if (p != null) { // jakiś pocisk został wystrzelony
                 pociski.add(p);
@@ -82,15 +90,15 @@ public class Mapa extends JPanel {
             }
             UI.aktualizuj(gracz.GetHP());
 
-        }
-        else if(!gracz.CzyZyje){
+        } else if (!gracz.CzyZyje) {
 
             timer.stop();
-            JOptionPane.showMessageDialog(null , "Game Over, you died");
-        }
-        else {
+            JOptionPane.showMessageDialog(null, "Game Over, you died");
+        } else {
             timer.stop();
-            JOptionPane.showMessageDialog(null , "You won");
+            JOptionPane.showMessageDialog(null, "You won");
         }
     }
+
 }
+

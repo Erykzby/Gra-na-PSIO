@@ -1,14 +1,13 @@
 package istoty;
 
+import core.ObiektZPozycjaNaMapie;
+import obiekty.bronie.Pocisk;
+import obiekty.bronie.StrategiaAtaku;
+
 import java.awt.*;
 import java.io.Serializable;
 import java.util.ArrayDeque;
 import java.util.Queue;
-import java.awt.Rectangle;
-
-import core.ObiektZPozycjaNaMapie;
-import obiekty.bronie.Pocisk;
-import obiekty.bronie.StrategiaAtaku;
 
 public abstract class Istota implements Serializable, ObiektZPozycjaNaMapie {
     protected int x;
@@ -18,11 +17,11 @@ public abstract class Istota implements Serializable, ObiektZPozycjaNaMapie {
     protected int HP;
     protected int predkosc;
     protected StrategiaAtaku strategiaAtaku;
-    protected Queue<Pocisk> pociskiDoWystrzelenia = new ArrayDeque<>(); 
+    protected Queue<Pocisk> pociskiDoWystrzelenia = new ArrayDeque<>();
     protected int licznikKlatekDoStrzalu;
     protected Rectangle hitbox;
 
-    public Istota(int x, int y, int szerokosc, int dlugosc, int predkosc, int HP, StrategiaAtaku strategiaAtaku){
+    public Istota(int x, int y, int szerokosc, int dlugosc, int predkosc, int HP, StrategiaAtaku strategiaAtaku) {
         this.x = x;
         this.y = y;
         this.szerokosc = szerokosc;
@@ -30,18 +29,21 @@ public abstract class Istota implements Serializable, ObiektZPozycjaNaMapie {
         this.predkosc = predkosc;
         this.HP = HP;
         this.strategiaAtaku = strategiaAtaku;
-        this.hitbox = new Rectangle((int) this.x, (int) this.y, szerokosc, dlugosc );
+        this.hitbox = new Rectangle(this.x, this.y, szerokosc, dlugosc);
     }
+
     public abstract int[] truch();
-    public abstract void update(int ruch[]);
+
+    public abstract void update(int[] ruch);
+
     // metody rysujące przyjmują tylko int, więc trzeba odpowiednio rzutować double na int w klasach dziedziczących
     public abstract void rysuj(Graphics g);
 
-    public double getsrodekX(){
+    public double getsrodekX() {
         return this.x + this.szerokosc / 2;
     }
 
-    public double getsrodekY(){
+    public double getsrodekY() {
         return this.y + this.dlugosc / 2;
     }
 
@@ -65,5 +67,8 @@ public abstract class Istota implements Serializable, ObiektZPozycjaNaMapie {
     public Pocisk pobierzPociskDoWystrzelenia() {
         return this.pociskiDoWystrzelenia.poll();
     }
-    public int GetHP(){return HP;}
+
+    public int GetHP() {
+        return HP;
+    }
 }
