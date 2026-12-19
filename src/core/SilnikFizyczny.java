@@ -111,4 +111,5 @@ public class SilnikFizyczny {
         Kolizjant.setLocation(pozycjax, pozycjay);
         return korektaruchu;
     }
+
 }

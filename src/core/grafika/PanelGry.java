@@ -1,19 +1,27 @@
-package core;
+package core.grafika;
 
-import java.awt.Color;
-import java.awt.Graphics;
-import java.awt.Graphics2D;
-import java.util.ArrayList;
-
+import core.Settings;
 import istoty.Gracz;
 import istoty.Przeciwnik;
 import obiekty.bronie.Pocisk;
 
-public class SilnikGraficzny {
+import java.awt.*;
+import java.util.ArrayList;
 
-    public void rysuj(Graphics g, Gracz gracz, ArrayList<Przeciwnik> przeciwnicy, ArrayList<Pocisk> pociski) {
+public class PanelGry extends UIPanel {
+    private Gracz gracz;
+    private ArrayList<Przeciwnik> przeciwnicy;
+    private ArrayList<Pocisk> pociski;
+
+    public PanelGry(Gracz gracz, ArrayList<Przeciwnik> przeciwnicy, ArrayList<Pocisk> pociski) {
+        this.gracz = gracz;
+        this.przeciwnicy = przeciwnicy;
+        this.pociski = pociski;
+    }
+
+    @Override
+    public void rysuj(Graphics2D g) {
         Graphics2D g2d = (Graphics2D) g.create();
-        // Miejsce na kamerę: g2d.translate(-camX, -camY);
 
         rysujTlo(g2d);
         gracz.rysuj(g2d);
