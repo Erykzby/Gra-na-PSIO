@@ -4,14 +4,9 @@ import java.awt.*;
 import javax.swing.*;
 import java.util.ArrayList;
 
-import core.grafika.PanelGry;
-import core.grafika.PanelMenu;
-import core.grafika.SilnikGraficzny;
-import core.grafika.UIGracza;
-import istoty.Gracz;
-import istoty.Przeciwnik;
-import obiekty.bronie.Pistolet;
-import obiekty.bronie.Pocisk;
+import core.grafika.*;
+import istoty.*;
+import obiekty.bronie.*;
 
 public class Mapa extends JPanel {
     protected Gracz gracz;
@@ -46,12 +41,14 @@ public class Mapa extends JPanel {
                     new Pistolet(),
                     10
             ));
-            this.addMouseListener(new Mysz(silnikgraficzny));
         }
 
         this.setFocusable(true);
+
+
         this.addKeyListener(gracz);
         this.addMouseListener(gracz);
+        this.addMouseListener(new Mysz(silnikgraficzny));
 
         panelMenu = new PanelMenu(this::startGry);
         panelGry = new PanelGry(gracz, przeciwnicy, pociski);

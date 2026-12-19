@@ -59,7 +59,6 @@ public class SilnikFizyczny {
 
     }
 
-
     private void sprawdzKolizjePociskow(ArrayList<Pocisk> pociski, Gracz gracz, ArrayList<Przeciwnik> przeciwnicy) {
         for (Pocisk pocisk : pociski) {
             // kolizja z przeciwnikiem
