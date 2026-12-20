@@ -35,4 +35,9 @@ public final class Settings {
         public static final int wysPrzycisku = 120;
         public static final int zaokrąglenie = 20;
     }
+
+    public static final class Bron{
+        public static final int obrazeniaPistoleta = 5;
+        public static final int obrazeniaSnajperki = 20;
+    }
 }

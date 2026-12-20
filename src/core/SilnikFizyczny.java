@@ -64,7 +64,7 @@ public class SilnikFizyczny {
             // kolizja z przeciwnikiem
             for (Przeciwnik przeciwnik : przeciwnicy) {
                 if (przeciwnik.czyWewnatrzHitboxu(pocisk) && pocisk.czyWystrzelonyPrzezGracza()) {
-                    przeciwnik.zadajObrazenia(5);// obrazenia do zmiany w zaleznosci od broni ofc
+                    przeciwnik.zadajObrazenia(pocisk.getObrazenia());// obrazenia do zmiany w zaleznosci od broni ofc
                     pocisk.setCzyAktywny(false);
                     break; // jeden pocisk i tak moze kolidowac z tylko jednym przeciwnikiem, wiec zaoszczedzimy na czasie przerywajac petle
                 }
@@ -72,7 +72,7 @@ public class SilnikFizyczny {
 
             // kolizja z graczem
             if (gracz.czyWewnatrzHitboxu(pocisk) && !pocisk.czyWystrzelonyPrzezGracza()) {
-                gracz.zadajObrazenia(5); // obrazenia do zmiany w zaleznosci od broni ofc
+                gracz.zadajObrazenia(pocisk.getObrazenia()); // obrazenia do zmiany w zaleznosci od broni ofc
                 pocisk.setCzyAktywny(false);
             }
         }

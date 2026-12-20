@@ -1,4 +1,4 @@
-import core.grafika.Ekran; // або core.ekran.Ekran, залежно від того, куди ти поклав файл
+import core.grafika.Ekran;
 
 import javax.swing.*;
 

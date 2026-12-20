@@ -40,6 +40,7 @@ public class PanelMenu extends UIPanel {
         if (przyciskGraj.contains(x, y)) {
             this.ekran.startGry();
         } else if (przyciskWyjdz.contains(x, y)) {
+            this.ekran.getMapa().setCzyGraAktywna(false);
             System.exit(0);
         } else if (przyciskStatystyka.contains(x, y)){
             this.ekran.getSilnikGraficzny().zmienPanel("statystyka");

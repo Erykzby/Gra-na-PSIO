@@ -13,14 +13,16 @@ public class Pocisk extends Obiekt {//Na diagramie tak nie jest, ale jest to prz
     protected double kursorY;
     protected double pociskPredkoscX;//składowe prędkości
     protected double pociskPredkoscY;
+    protected int obrazenia;
 
-    public Pocisk(double x, double y, int szerokosc, int dlugosc, double kursorX, double kursorY, boolean wystrzelonyPrzezGracza) {
+    public Pocisk(double x, double y, int szerokosc, int dlugosc, double kursorX, double kursorY, boolean wystrzelonyPrzezGracza, int obrazenia) {
         super(x, y, szerokosc, dlugosc);
         this.pociskPredkosc = Settings.Pocisk.PREDKOSC;
         this.czyAktywny = true;
         this.kursorY = kursorY;
         this.kursorX = kursorX;
         this.wystrzelonyPrzezGracza = wystrzelonyPrzezGracza;
+        this.obrazenia = obrazenia;
         przeliczPredkoscSkladowe();
         //Dzięki temu pocisk leci w wycelowanym kierunku ze stałą prędkością
     }
@@ -71,5 +73,9 @@ public class Pocisk extends Obiekt {//Na diagramie tak nie jest, ale jest to prz
 
     public boolean czyWystrzelonyPrzezGracza() {
         return this.wystrzelonyPrzezGracza;
+    }
+
+    public int getObrazenia() {
+        return obrazenia;
     }
 }
