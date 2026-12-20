@@ -1,4 +1,4 @@
-package core.grafika;
+package core.grafika.panele;
 
 import javax.swing.*;
 import java.awt.*;

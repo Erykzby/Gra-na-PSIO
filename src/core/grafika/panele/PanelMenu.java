@@ -1,12 +1,18 @@
-package core.grafika;
+package core.grafika.panele;
 
 import core.Settings;
+import core.grafika.PrzyciskWMenu;
 
 import java.awt.*;
 
 public class PanelMenu extends UIPanel {
     private PrzyciskWMenu przyciskGraj;
     private PrzyciskWMenu przyciskWyjdz;
+    private PrzyciskWMenu przyciskStatystyka;
+
+    private UIPanel panelGry;
+    private UIPanel panelMenu;
+    private UIPanel panelStatystyki;
 
     //kiedy naciskamy na "graj" wyłowuje funcke startGry
     private Runnable naStart;
@@ -15,10 +21,10 @@ public class PanelMenu extends UIPanel {
         this.naStart = naStart;
         int srodekX = (Settings.Mapa.SZEROKOSC - Settings.PrzyciskWMenu.szerPrzycisku) / 2;
 
-        przyciskGraj = new PrzyciskWMenu(srodekX, 240, "Graj", Color.MAGENTA, Settings.PrzyciskWMenu.zaokrąglenie);
-        przyciskWyjdz = new PrzyciskWMenu(srodekX, 420, "Wyjdź", Color.MAGENTA, Settings.PrzyciskWMenu.zaokrąglenie);
+        przyciskGraj = new PrzyciskWMenu(srodekX, 140, "Graj", Color.MAGENTA, Settings.PrzyciskWMenu.zaokrąglenie);
+        przyciskStatystyka = new PrzyciskWMenu(srodekX, 380, "Statystyka", Color.MAGENTA, Settings.PrzyciskWMenu.zaokrąglenie);
+        przyciskWyjdz = new PrzyciskWMenu(srodekX, 620, "Wyjdź", Color.MAGENTA, Settings.PrzyciskWMenu.zaokrąglenie);
     }
-
 
     @Override
     public void rysuj(Graphics2D g) {;
@@ -26,6 +32,7 @@ public class PanelMenu extends UIPanel {
         g.fillRect(0, 0, Settings.Mapa.SZEROKOSC, Settings.Mapa.WYSOKOSC);
 
         przyciskGraj.rysujPrzycisk(g);
+        przyciskStatystyka.rysujPrzycisk(g);
         przyciskWyjdz.rysujPrzycisk(g);
     }
 
@@ -34,6 +41,8 @@ public class PanelMenu extends UIPanel {
             naStart.run();
         } else if (przyciskWyjdz.contains(x, y)) {
             System.exit(0);
+        } else if (przyciskStatystyka.contains(x, y)){
+            return;
         }
     }
 

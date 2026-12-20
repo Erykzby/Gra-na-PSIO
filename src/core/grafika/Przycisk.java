@@ -13,7 +13,5 @@ public abstract class Przycisk extends Rectangle {
         this.kolor = kolor;
     }
 
-
     abstract void rysujPrzycisk(Graphics2D g);
-
 }
