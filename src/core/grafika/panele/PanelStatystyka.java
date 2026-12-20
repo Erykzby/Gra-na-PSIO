@@ -12,7 +12,7 @@ public class PanelStatystyka extends UIPanel{
 
     public PanelStatystyka(Ekran ekran){
         this.ekran = ekran;
-        this.przyciskCofnij = new PrzyciskWMenu(1000, 100, "Cofnij", Color.MAGENTA, Settings.PrzyciskWMenu.zaokrąglenie);
+        this.przyciskCofnij = new PrzyciskWMenu(30, 700, "Cofnij", Color.MAGENTA, Settings.PrzyciskWMenu.zaokrąglenie);
     }
     @Override
     public void rysuj(Graphics2D g) {
@@ -21,9 +21,9 @@ public class PanelStatystyka extends UIPanel{
 
         g.setFont(new Font("Arial", Font.BOLD, 28));
         g.setColor(Color.WHITE);
-        g.drawString("Ilość przeciwników na mapie: " + this.ekran.getMapa().getPrzeciwnicy().size(), 100, 100);
-        g.drawString("Prędkość gracza: " + this.ekran.getMapa().getGracz().getgpredkosc(), 100, 200);
-        g.drawString("HP gracza: " + this.ekran.getMapa().getGracz().GetHP(), 100, 300);
+        g.drawString("Ilość przeciwników na mapie: " + this.ekran.getMapa().getPrzeciwnicy().size(), 30, 100);
+        g.drawString("Prędkość gracza: " + this.ekran.getMapa().getGracz().getgpredkosc(), 30, 200);
+        g.drawString("HP gracza: " + this.ekran.getMapa().getGracz().GetHP(), 30, 300);
         this.przyciskCofnij.rysujPrzycisk(g);
     }
 

@@ -24,10 +24,6 @@ public class Ekran extends JPanel {
         this.setLayout(new BorderLayout());
         this.setFocusable(true);
 
-        UI = new UIGracza(mapa.getGracz().GetHP());
-        this.add(UI, BorderLayout.CENTER);
-        UI.setVisible(false);
-
         this.addKeyListener(mapa.getGracz());
         this.addMouseListener(mapa.getGracz());
         this.addMouseListener(new Mysz(silnikGraficzny));
@@ -47,6 +43,11 @@ public class Ekran extends JPanel {
             repaint();
         });
         timer.start();
+
+        UI = new UIGracza(mapa.getGracz().GetHP());
+        this.add(UI, BorderLayout.CENTER);
+        UI.setVisible(false);
+
     }
 
     private void sprawdzStanGry() {

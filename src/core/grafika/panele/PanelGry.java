@@ -21,7 +21,7 @@ public class PanelGry extends UIPanel {
 
     @Override
     public void rysuj(Graphics2D g) {
-        Graphics2D g2d = (Graphics2D) g.create();
+        Graphics2D g2d = (Graphics2D) g.create(); //bez tego nie działa UIGracza
 
         rysujTlo(g2d);
         gracz.rysuj(g2d);

@@ -32,7 +32,7 @@ public final class Settings {
 
     public static final class PrzyciskWMenu {
         public static final int szerPrzycisku = 200;
-        public static final int wysPrzycisku = 120;
+        public static final int wysPrzycisku = 75;
         public static final int zaokrąglenie = 20;
     }
 

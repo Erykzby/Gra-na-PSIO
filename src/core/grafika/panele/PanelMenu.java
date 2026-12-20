@@ -11,19 +11,14 @@ public class PanelMenu extends UIPanel {
     private PrzyciskWMenu przyciskGraj;
     private PrzyciskWMenu przyciskWyjdz;
     private PrzyciskWMenu przyciskStatystyka;
-
     private Ekran ekran;
 
-    //kiedy naciskamy na "graj" wyłowuje funcke startGry
-
     public PanelMenu(Ekran ekran) {
-        int srodekX = (Settings.Mapa.SZEROKOSC - Settings.PrzyciskWMenu.szerPrzycisku) / 2;
-
         this.ekran = ekran;
 
-        przyciskGraj = new PrzyciskWMenu(srodekX, 140, "Graj", Color.MAGENTA, Settings.PrzyciskWMenu.zaokrąglenie);
-        przyciskStatystyka = new PrzyciskWMenu(srodekX, 380, "Statystyka", Color.MAGENTA, Settings.PrzyciskWMenu.zaokrąglenie);
-        przyciskWyjdz = new PrzyciskWMenu(srodekX, 620, "Wyjdź", Color.MAGENTA, Settings.PrzyciskWMenu.zaokrąglenie);
+        przyciskGraj = new PrzyciskWMenu(30, 140, "Graj", Color.MAGENTA, Settings.PrzyciskWMenu.zaokrąglenie);
+        przyciskStatystyka = new PrzyciskWMenu(30, 230, "Statystyka", Color.MAGENTA, Settings.PrzyciskWMenu.zaokrąglenie);
+        przyciskWyjdz = new PrzyciskWMenu(30, 320, "Wyjdź", Color.MAGENTA, Settings.PrzyciskWMenu.zaokrąglenie);
     }
 
     @Override
@@ -34,6 +29,8 @@ public class PanelMenu extends UIPanel {
         przyciskGraj.rysujPrzycisk(g);
         przyciskStatystyka.rysujPrzycisk(g);
         przyciskWyjdz.rysujPrzycisk(g);
+
+        rysujNapis(g);
     }
 
     public void sprawdzKlikniecie(int x, int y) {
@@ -45,6 +42,12 @@ public class PanelMenu extends UIPanel {
         } else if (przyciskStatystyka.contains(x, y)){
             this.ekran.getSilnikGraficzny().zmienPanel("statystyka");
         }
+    }
+
+    public void rysujNapis(Graphics2D g){
+        g.setFont(new Font("Arial", Font.BOLD, 50));
+        g.setColor(Color.WHITE);
+        g.drawString("Mateusz", Settings.Mapa.SZEROKOSC/2, Settings.Mapa.WYSOKOSC/2);
     }
 
 }
