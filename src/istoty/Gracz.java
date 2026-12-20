@@ -125,4 +125,5 @@ public class Gracz extends Istota implements KeyListener, MouseListener {
     public Rectangle getHitbox() {
         return this.hitbox;
     }
+
 }

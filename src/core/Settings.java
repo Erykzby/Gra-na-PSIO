@@ -20,11 +20,24 @@ public final class Settings {
         public static final double PREDKOSC = 5;
         public static final int SZEROKOSC = 5;
         public static final int DLUGOSC = 5;
+        public static final int OBRAZENIA = 5;
     }
 
     public static final class Gunner {
         public static final int MAX_HP = 10;
         public static final int ROZMIAR = 40;
         public static final int PREDKOSC = 3;
+        public static final double MNOZNIKTRUDNOSCI = 1.2;
+    }
+
+    public static final class PrzyciskWMenu {
+        public static final int szerPrzycisku = 200;
+        public static final int wysPrzycisku = 75;
+        public static final int zaokrąglenie = 20;
+    }
+
+    public static final class Bron{
+        public static final int obrazeniaPistoleta = 5;
+        public static final int obrazeniaSnajperki = 20;
     }
 }

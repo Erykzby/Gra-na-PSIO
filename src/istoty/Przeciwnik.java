@@ -115,4 +115,7 @@ public class Przeciwnik extends Istota implements Comparable<Przeciwnik> {
     public Rectangle getHitbox() {
         return this.hitbox;
     }
+    public int getObrazenia(){
+        return this.getStrategiaAtaku().getObrazenia();
+    }
 } 

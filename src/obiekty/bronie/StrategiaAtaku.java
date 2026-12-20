@@ -11,4 +11,5 @@ public interface StrategiaAtaku extends Serializable {
 
     // Potrzebujemy znać liczbę klatek timera, po których oddany zostanie kolejny strzał
     int getCzasOdnowienia();
+    int getObrazenia();
 }
