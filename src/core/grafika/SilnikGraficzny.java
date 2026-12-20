@@ -24,11 +24,9 @@ public class SilnikGraficzny {
         }
     }
 
-    public void rysuj(Graphics g) {
+    public void rysuj(Graphics2D g) {
         if (aktualnyPanel != null) {
-            Graphics2D g2d = (Graphics2D) g.create();
-            aktualnyPanel.rysuj(g2d);
-            g2d.dispose();
+            aktualnyPanel.rysuj(g);
         }
     }
 

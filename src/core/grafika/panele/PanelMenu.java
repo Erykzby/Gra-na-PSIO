@@ -1,6 +1,8 @@
 package core.grafika.panele;
 
+import core.Mapa;
 import core.Settings;
+import core.grafika.Ekran;
 import core.grafika.PrzyciskWMenu;
 
 import java.awt.*;
@@ -10,16 +12,14 @@ public class PanelMenu extends UIPanel {
     private PrzyciskWMenu przyciskWyjdz;
     private PrzyciskWMenu przyciskStatystyka;
 
-    private UIPanel panelGry;
-    private UIPanel panelMenu;
-    private UIPanel panelStatystyki;
+    private Ekran ekran;
 
     //kiedy naciskamy na "graj" wyłowuje funcke startGry
-    private Runnable naStart;
 
-    public PanelMenu(Runnable naStart) {
-        this.naStart = naStart;
+    public PanelMenu(Ekran ekran) {
         int srodekX = (Settings.Mapa.SZEROKOSC - Settings.PrzyciskWMenu.szerPrzycisku) / 2;
+
+        this.ekran = ekran;
 
         przyciskGraj = new PrzyciskWMenu(srodekX, 140, "Graj", Color.MAGENTA, Settings.PrzyciskWMenu.zaokrąglenie);
         przyciskStatystyka = new PrzyciskWMenu(srodekX, 380, "Statystyka", Color.MAGENTA, Settings.PrzyciskWMenu.zaokrąglenie);
@@ -38,11 +38,11 @@ public class PanelMenu extends UIPanel {
 
     public void sprawdzKlikniecie(int x, int y) {
         if (przyciskGraj.contains(x, y)) {
-            naStart.run();
+            this.ekran.startGry();
         } else if (przyciskWyjdz.contains(x, y)) {
             System.exit(0);
         } else if (przyciskStatystyka.contains(x, y)){
-            return;
+            this.ekran.getSilnikGraficzny().zmienPanel("statystyka");
         }
     }
 

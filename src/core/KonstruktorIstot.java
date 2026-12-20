@@ -9,12 +9,12 @@ import obiekty.bronie.Pistolet;
 import obiekty.bronie.Snajperka;
 
 public class KonstruktorIstot {
-    private double mnoznik = 1; //po każdum poziomie mnożymy to na stałą w Settings, żeby przeciwnycy byli silniejsi
-    public Gracz stworzGracza(){
+    private static double mnoznik = 1; //po każdum poziomie mnożymy to na stałą w Settings, żeby przeciwnycy byli silniejsi
+    public static Gracz stworzGracza(){
         Gracz gracz = new Gracz(200, 200, Settings.Gracz.ROZMIAR, Settings.Gracz.ROZMIAR, Settings.Gracz.PREDKOSC, Settings.Gracz.MAX_HP, new Pistolet());
         return gracz;
     }
-    public ArrayList<Przeciwnik> stworzStrzelca(int ilosc){
+    public static ArrayList<Przeciwnik> stworzStrzelca(int ilosc){
         ArrayList<Przeciwnik> przeciwnicy = new ArrayList<Przeciwnik>();
         Random random = new Random();
         for (int i = 0; i < ilosc; i++){
@@ -32,7 +32,7 @@ public class KonstruktorIstot {
         return przeciwnicy;
     }
 
-    public ArrayList<Przeciwnik> stworzSnajpera(int ilosc){
+    public static ArrayList<Przeciwnik> stworzSnajpera(int ilosc){
         ArrayList<Przeciwnik> przeciwnicy = new ArrayList<Przeciwnik>();
         Random random = new Random();
         for (int i = 0; i < ilosc; i++){
