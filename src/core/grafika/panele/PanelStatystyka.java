@@ -22,7 +22,7 @@ public class PanelStatystyka extends UIPanel{
         g.setFont(new Font("Arial", Font.BOLD, 28));
         g.setColor(Color.WHITE);
         g.drawString("Ilość przeciwników na mapie: " + this.ekran.getMapa().getPrzeciwnicy().size(), 30, 100);
-        g.drawString("Prędkość gracza: " + this.ekran.getMapa().getGracz().getgpredkosc(), 30, 200);
+        g.drawString("Prędkość gracza: " + this.ekran.getMapa().getGracz().getPredkosc(), 30, 200);
         g.drawString("HP gracza: " + this.ekran.getMapa().getGracz().GetHP(), 30, 300);
         this.przyciskCofnij.rysujPrzycisk(g);
     }

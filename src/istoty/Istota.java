@@ -1,6 +1,6 @@
 package istoty;
 
-import core.ObiektZPozycjaNaMapie;
+import core.fizyka.Ruch;
 import obiekty.bronie.Pocisk;
 import obiekty.bronie.StrategiaAtaku;
 
@@ -9,11 +9,11 @@ import java.io.Serializable;
 import java.util.ArrayDeque;
 import java.util.Queue;
 
-public abstract class Istota implements Serializable, ObiektZPozycjaNaMapie {
+public abstract class Istota implements Serializable {
     protected int x;
     protected int y;
     protected int szerokosc;
-    protected int dlugosc;
+    protected int wysokosc;
     protected int HP;
     protected int predkosc;
     protected StrategiaAtaku strategiaAtaku;
@@ -21,49 +21,55 @@ public abstract class Istota implements Serializable, ObiektZPozycjaNaMapie {
     protected int licznikKlatekDoStrzalu;
     protected Rectangle hitbox;
 
-    public Istota(int x, int y, int szerokosc, int dlugosc, int predkosc, int HP, StrategiaAtaku strategiaAtaku) {
+    public Istota(int x, int y, int szerokosc, int wysokosc, int predkosc, int HP, StrategiaAtaku strategiaAtaku) {
         this.x = x;
         this.y = y;
         this.szerokosc = szerokosc;
-        this.dlugosc = dlugosc;
+        this.wysokosc = wysokosc;
         this.predkosc = predkosc;
         this.HP = HP;
         this.strategiaAtaku = strategiaAtaku;
-        this.hitbox = new Rectangle(this.x, this.y, szerokosc, dlugosc);
+        this.hitbox = new Rectangle(this.x, this.y, szerokosc, wysokosc);
     }
 
-    public abstract int[] truch();
+    // Zwraca ruch jaki dana istota chce wykonać
+    public abstract Ruch pobierzNastepnyRuch();
 
-    public abstract void update(int[] ruch);
+    // Wykonuje ruch już skorygowany przez silnik fizyczny
+    public abstract void update(Ruch ruch);
 
-    // metody rysujące przyjmują tylko int, więc trzeba odpowiednio rzutować double na int w klasach dziedziczących
     public abstract void rysuj(Graphics g);
+
+    public int getX() {
+        return this.x;
+    }
+
+    public int getY() {
+        return this.y;
+    }
+
+    public int getSzerokosc() {
+        return this.szerokosc;
+    }
+
+    public int getWysokosc() {
+        return this.wysokosc;
+    }
 
     public double getsrodekX() {
         return this.x + this.szerokosc / 2;
     }
 
     public double getsrodekY() {
-        return this.y + this.dlugosc / 2;
-    }
-
-
-    // sprawdzenie czy podany obiekt znajduje się wewnątrz hitboxu (czy występuje kolizja)
-    public boolean czyWewnatrzHitboxu(ObiektZPozycjaNaMapie o) {
-        return czyWewnatrzHitboxu(o.getsrodekX(), o.getsrodekY());
-    }
-
-    // wersja z samymi wspolrzednymi tez moze byc przydatna
-    public boolean czyWewnatrzHitboxu(double pozycjaX, double pozycjaY) {
-        return (pozycjaX >= this.x && pozycjaX <= this.x + this.szerokosc &&
-                pozycjaY >= this.y && pozycjaY <= this.y + this.dlugosc);
+        return this.y + this.wysokosc / 2;
     }
 
     public void zadajObrazenia(int obrazenia) {
         this.HP -= obrazenia;
     }
 
-    // w ten sposób zarówno gracz i przeciwnicy strzelają w ten sam sposób co łatwiej będzie odczytać z poziomu mapy.
+    // w ten sposób zarówno gracz i przeciwnicy strzelają w ten sam sposób co
+    // łatwiej będzie odczytać z poziomu mapy.
     public Pocisk pobierzPociskDoWystrzelenia() {
         return this.pociskiDoWystrzelenia.poll();
     }
@@ -72,8 +78,19 @@ public abstract class Istota implements Serializable, ObiektZPozycjaNaMapie {
         return HP;
     }
 
+    public Rectangle getHitbox() {
+        return this.hitbox;
+    }
+
     public StrategiaAtaku getStrategiaAtaku() {
         return strategiaAtaku;
     }
 
+    public boolean czyZyje() {
+        return this.HP > 0;
+    }
+
+    public int getPredkosc() {
+        return this.predkosc;
+    }
 }

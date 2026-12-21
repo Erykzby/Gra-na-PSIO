@@ -9,50 +9,52 @@ import java.awt.event.KeyListener;
 import java.awt.event.MouseEvent;
 import java.awt.event.MouseListener;
 
+import core.fizyka.Ruch;
+
 public class Gracz extends Istota implements KeyListener, MouseListener {
-    public boolean CzyZyje;
     private boolean wGore, wDol, wLewo, wPrawo;
 
-    public Gracz(int x, int y, int szerokosc, int dlugosc, int predkosc, int HP, StrategiaAtaku strategiaAtaku) {
-        super(x, y, szerokosc, dlugosc, predkosc, HP, strategiaAtaku);
-        this.CzyZyje = true;
+    public Gracz(int x, int y, int szerokosc, int wysokosc, int predkosc, int HP, StrategiaAtaku strategiaAtaku) {
+        super(x, y, szerokosc, wysokosc, predkosc, HP, strategiaAtaku);
+    }
+
+    @Override
+    public Ruch pobierzNastepnyRuch() {
+        Ruch r = new Ruch(0, 0);
+
+        // na podstawie wciśniętych klawiszy policz zmianę położenia dla każdej współrzędnej
+        if (wGore) {
+            r.deltaY -= this.predkosc;
+        }
+        if (wDol) {
+            r.deltaY += this.predkosc;
+        }
+        if (wPrawo) {
+            r.deltaX += this.predkosc;
+        }
+        if (wLewo) {
+            r.deltaX -= this.predkosc;
+        }
+
+        return r;
+    }
+
+    @Override
+    public void update(Ruch r) {
+        this.x += r.deltaX;
+        this.y += r.deltaY;
+        this.hitbox.setLocation(this.x, this.y);
+        licznikKlatekDoStrzalu++;
     }
 
     @Override
     public void rysuj(Graphics g) {
         g.setColor(Color.CYAN);
-        g.fillRect(this.x, this.y, this.szerokosc, this.dlugosc);
-
-        g.setColor(Color.BLACK);
-        //drawString("" + this.HP, (int) (this.x + this.getsrodekX()) / 2, (int) this.getsrodekY());
+        g.fillRect(this.x, this.y, this.szerokosc, this.wysokosc);
     }
 
-    //metoda zwracająca ruch jaki gracz chce wykonać
-    @Override
-    public int[] truch() {
-        int[] truch = {0, 0};
-        if (wGore) {
-            truch[1] -= this.predkosc;
-        }
-        if (wDol) {
-            truch[1] += this.predkosc;
-        }
-        if (wPrawo) {
-            truch[0] += this.predkosc;
-        }
-        if (wLewo) {
-            truch[0] -= this.predkosc;
-        }
-        return truch;
-    }
-
-    //metoda wykonująca ruch po korekcie przez klasę mapa
-    @Override
-    public void update(int[] ruch) {//sprawdzanie wciśnięcia klawisza i czy gracz nie wychodzi poza mapę
-        this.y += ruch[1];
-        this.x += ruch[0];
-        this.hitbox.setLocation(this.x, this.y);
-        licznikKlatekDoStrzalu++;
+    public Pocisk strzelaj(double celX, double celY) {
+        return this.strategiaAtaku.atakuj(this, celX, celY);
     }
 
     @Override
@@ -85,10 +87,6 @@ public class Gracz extends Istota implements KeyListener, MouseListener {
         }
     }
 
-    public Pocisk strzelaj(double celX, double celY) {
-        return this.strategiaAtaku.atakuj(this, celX, celY);
-    }
-
     // Niepotrzebne nam, ale wymagane przez implementację interfejsu
     @Override
     public void keyTyped(KeyEvent e) {
@@ -109,21 +107,4 @@ public class Gracz extends Istota implements KeyListener, MouseListener {
     @Override
     public void mouseReleased(MouseEvent e) {
     }
-
-    public int getgx() {
-        return this.x;
-    }
-
-    public int getgy() {
-        return this.y;
-    }
-
-    public int getgpredkosc() {
-        return this.predkosc;
-    }
-
-    public Rectangle getHitbox() {
-        return this.hitbox;
-    }
-
 }

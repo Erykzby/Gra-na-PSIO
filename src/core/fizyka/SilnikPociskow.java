@@ -1,0 +1,105 @@
+package core.fizyka;
+
+import java.util.List;
+
+import core.Settings;
+import istoty.Gracz;
+import istoty.Istota;
+import istoty.Przeciwnik;
+import obiekty.bronie.Pocisk;
+
+public class SilnikPociskow implements PodSilnikFizyczny {
+    private final Gracz gracz;
+    private final List<Przeciwnik> przeciwnicy;
+    private final List<Pocisk> pociski;
+
+    protected SilnikPociskow(Gracz gracz, List<Przeciwnik> przeciwnicy, List<Pocisk> pociski) {
+        this.gracz = gracz;
+        this.przeciwnicy = przeciwnicy;
+        this.pociski = pociski;
+    }
+
+    @Override
+    public void update() {
+        this.wystrzelPociskiDoWystrzelenia();
+        this.updatePociski();
+        this.usunNieaktywnePociski();
+    }
+
+    private void wystrzelPociskiDoWystrzelenia() {
+        this.wystrzelPocisk(gracz.pobierzPociskDoWystrzelenia());
+
+        for (Przeciwnik przeciwnik : przeciwnicy) {
+            przeciwnik.sprobujWystrzelicPociskWIstote(gracz);
+            this.wystrzelPocisk(przeciwnik.pobierzPociskDoWystrzelenia());
+        }
+    }
+
+    private void wystrzelPocisk(Pocisk pocisk) {
+        if (pocisk == null) {
+            return;
+        }
+
+        this.pociski.add(pocisk);
+    }
+
+    private void updatePociski() {
+        for (Pocisk pocisk : this.pociski) {
+            this.updatePocisk(pocisk);
+        }
+    }
+
+    private void updatePocisk(Pocisk pocisk) {
+        pocisk.update();
+
+        // oznaczenie pocisku jako do usunięcia przy wyjsciu poza mape
+        if (this.czyPozaMapa(pocisk)) {
+            pocisk.setCzyAktywny(false);
+            return;
+        }
+
+        this.sprawdzKolizjeZIstotami(pocisk);
+    }
+
+    private boolean czyPozaMapa(Pocisk pocisk) {
+        return this.czyPozaMapaWOsiX(pocisk.getsrodekX()) || this.czyPozaMapaWOsiY(pocisk.getsrodekY());
+    }
+
+    private boolean czyPozaMapaWOsiX(double x) {
+        return x < 0 || x > Settings.Mapa.SZEROKOSC;
+    }
+
+    private boolean czyPozaMapaWOsiY(double y) {
+        return y < 0 || y > Settings.Mapa.WYSOKOSC;
+    }
+
+    private void sprawdzKolizjeZIstotami(Pocisk pocisk) {
+        if (pocisk.wystrzelonyPrzezGracza) {
+            for (Przeciwnik przeciwnik : this.przeciwnicy) {
+                this.sprawdzKolizjeZIstota(pocisk, przeciwnik);
+
+                // po kolizji przerywamy pętle aby zaoszczędzić na dalszym sprawdzaniu
+                if (!pocisk.getczyAktywny()) {
+                    return;
+                }
+            }
+        } else {
+            this.sprawdzKolizjeZIstota(pocisk, gracz);
+        }
+    }
+
+    private void sprawdzKolizjeZIstota(Pocisk pocisk, Istota istota) {
+        if (this.czyKolizja(pocisk, istota)) {
+            istota.zadajObrazenia(pocisk.getObrazenia());
+            pocisk.setCzyAktywny(false); // oznaczenie pocisku jako do usuniecia
+        }
+    }
+
+    private boolean czyKolizja(Pocisk pocisk, Istota istota) {
+        return istota.getHitbox().contains(pocisk.getsrodekX(), pocisk.getsrodekY());
+    }
+
+    private void usunNieaktywnePociski() {
+        this.pociski.removeIf(pocisk -> !pocisk.getczyAktywny());
+    }
+}

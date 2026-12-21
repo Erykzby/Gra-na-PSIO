@@ -6,7 +6,7 @@ import obiekty.Obiekt;
 import java.awt.*;
 
 public class Pocisk extends Obiekt {//Na diagramie tak nie jest, ale jest to przydatne
-    private final boolean wystrzelonyPrzezGracza;
+    public final boolean wystrzelonyPrzezGracza;
     protected double pociskPredkosc;
     protected boolean czyAktywny;//czy pocisk jest aktywny (na mapie) i nadal ma być rysowany
     protected double kursorX;
@@ -69,10 +69,6 @@ public class Pocisk extends Obiekt {//Na diagramie tak nie jest, ale jest to prz
 
     public void setCzyAktywny(boolean czyAktywny) {
         this.czyAktywny = czyAktywny;
-    }
-
-    public boolean czyWystrzelonyPrzezGracza() {
-        return this.wystrzelonyPrzezGracza;
     }
 
     public int getObrazenia() {
