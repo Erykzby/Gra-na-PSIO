@@ -30,7 +30,7 @@ public class SilnikPociskow implements PodSilnikFizyczny {
         this.wystrzelPocisk(gracz.pobierzPociskDoWystrzelenia());
 
         for (Przeciwnik przeciwnik : przeciwnicy) {
-            przeciwnik.sprobujWystrzelicPociskWIstote(gracz);
+            przeciwnik.sprobujWystrzelicPocisk(gracz.getSrodekX(), gracz.getSrodekY());
             this.wystrzelPocisk(przeciwnik.pobierzPociskDoWystrzelenia());
         }
     }

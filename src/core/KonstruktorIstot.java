@@ -11,7 +11,7 @@ import obiekty.bronie.Snajperka;
 public class KonstruktorIstot {
     private static double mnoznik = 1; //po każdum poziomie mnożymy to na stałą w Settings, żeby przeciwnycy byli silniejsi
     public static Gracz stworzGracza(){
-        Gracz gracz = new Gracz(200, 200, Settings.Gracz.ROZMIAR, Settings.Gracz.ROZMIAR, Settings.Gracz.PREDKOSC, Settings.Gracz.MAX_HP, new Pistolet());
+        Gracz gracz = new Gracz(200, 200, new Pistolet());
         return gracz;
     }
     public static ArrayList<Przeciwnik> stworzStrzelca(int ilosc){
@@ -24,8 +24,7 @@ public class KonstruktorIstot {
                     Settings.Gunner.ROZMIAR,
                     Settings.Gunner.ROZMIAR,
                     (int) (10 * mnoznik),
-                    new Pistolet(),
-                    10
+                    new Pistolet()
             ));
 
         }
@@ -42,8 +41,7 @@ public class KonstruktorIstot {
                     Settings.Gunner.ROZMIAR,
                     Settings.Gunner.ROZMIAR,
                     (int) (15 * mnoznik),
-                    new Snajperka(),
-                    10
+                    new Snajperka()
             ));
         }
         return przeciwnicy;

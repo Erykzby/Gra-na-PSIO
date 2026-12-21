@@ -7,44 +7,21 @@ import obiekty.bronie.Bron;
 import java.awt.*;
 
 public class Przeciwnik extends Istota {
-    private int licznikKlatekDoStrzalu;
-    private final int moc;
     private final AIPrzeciwnika AI;
-    private int licznikdokoncakroku;
-    private int licznikdokoncadrogi;
-    private int nrkroku;
+    private int licznikdokoncakroku = 0;
+    private int licznikdokoncadrogi = 0;
+    private int nrkroku = 0;
 
-    public Przeciwnik(
-            int x,
-            int y,
-            int szerokosc,
-            int wysokosc,
-            int HP,
-            Bron bron,
-            int moc
-    ) {
-
+    public Przeciwnik(int x, int y, int szerokosc, int wysokosc, int HP, Bron bron) {
         super(x, y, szerokosc, wysokosc, Settings.Gracz.PREDKOSC - 2, HP, bron);
-        this.moc = moc;
-        this.licznikKlatekDoStrzalu = 0;
+
         this.AI = new AIPrzeciwnika();
         this.AI.generujtrase();
-        this.licznikdokoncakroku = 0;
-        this.licznikdokoncadrogi = 0;
-        this.nrkroku = 0;
     }
 
     public void setBron(Bron nowaBron) {
         this.bron = nowaBron;
         this.licznikKlatekDoStrzalu = 0;
-    }
-
-    public int getObrazenia() {
-        return this.getBron().getObrazenia();
-    }
-
-    public int getMoc() {
-        return moc;
     }
 
     @Override
@@ -70,35 +47,12 @@ public class Przeciwnik extends Istota {
     }
 
     @Override
-    public void update(Ruch r) {
-        this.x += r.deltaX;
-        this.y += r.deltaY;
-        this.hitbox.setLocation(this.x, this.y);
-    }
-
-    @Override
     public void rysuj(Graphics g) {
         // Tymczasowy prostokąt dla przeciwnika przed wstawieniem pixel arta
         g.setColor(Color.RED);
         g.fillRect(this.x, this.y, this.szerokosc, this.wysokosc);
-        // tymczasowe wyswietlanie HP przeciwnika dla zobrazowania
+        // tymczasowe wyswietlanie HP przeciwnika dla zobrazowaniassssssssa
         g.setColor(Color.BLACK);
-        g.drawString("" + this.HP, (int) (this.x + this.getsrodekX()) / 2, (int) this.getsrodekY());
-    }
-
-    // Jeśli można wystrzelić pocisk to dodajemy go do kolejki
-    public void sprobujWystrzelicPociskWIstote(Istota cel) {
-        // Sprawdzenie czy na pewno broń oraz cel istnieją
-        if (this.bron == null || cel == null) {
-            return;
-        }
-
-        // Cooldown zablokował strzał
-        if (++licznikKlatekDoStrzalu < this.bron.getCzasOdnowienia()) {
-            return;
-        }
-
-        licznikKlatekDoStrzalu = 0;
-        this.pociskiDoWystrzelenia.add(this.bron.strzelaj(this, cel.getsrodekX(), cel.getsrodekY()));
+        g.drawString("" + this.HP, (this.x + this.getSrodekX()) / 2, this.getSrodekY());
     }
 }

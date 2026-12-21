@@ -16,8 +16,8 @@ public abstract class Bron {
 
     public Pocisk strzelaj(Istota strzelajacy, int celX, int celY) {
         return new Pocisk(
-                strzelajacy.getsrodekX(),
-                strzelajacy.getsrodekY(),
+                strzelajacy.getSrodekX(),
+                strzelajacy.getSrodekY(),
                 celX,
                 celY,
                 this.obrazenia,

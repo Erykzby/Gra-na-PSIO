@@ -1,6 +1,5 @@
 package istoty;
 
-import obiekty.bronie.Pocisk;
 import obiekty.bronie.Bron;
 
 import java.awt.*;
@@ -9,13 +8,14 @@ import java.awt.event.KeyListener;
 import java.awt.event.MouseEvent;
 import java.awt.event.MouseListener;
 
+import core.Settings;
 import core.fizyka.Ruch;
 
 public class Gracz extends Istota implements KeyListener, MouseListener {
     private boolean wGore, wDol, wLewo, wPrawo;
 
-    public Gracz(int x, int y, int szerokosc, int wysokosc, int predkosc, int HP, Bron bron) {
-        super(x, y, szerokosc, wysokosc, predkosc, HP, bron);
+    public Gracz(int x, int y, Bron bron) {
+        super(x, y, Settings.Gracz.ROZMIAR, Settings.Gracz.ROZMIAR, Settings.Gracz.PREDKOSC, Settings.Gracz.MAX_HP, bron);
     }
 
     @Override
@@ -40,21 +40,9 @@ public class Gracz extends Istota implements KeyListener, MouseListener {
     }
 
     @Override
-    public void update(Ruch r) {
-        this.x += r.deltaX;
-        this.y += r.deltaY;
-        this.hitbox.setLocation(this.x, this.y);
-        licznikKlatekDoStrzalu++;
-    }
-
-    @Override
     public void rysuj(Graphics g) {
         g.setColor(Color.CYAN);
         g.fillRect(this.x, this.y, this.szerokosc, this.wysokosc);
-    }
-
-    public Pocisk strzelaj(int celX, int celY) {
-        return this.bron.strzelaj(this, celX, celY);
     }
 
     @Override
@@ -78,12 +66,7 @@ public class Gracz extends Istota implements KeyListener, MouseListener {
     @Override
     public void mousePressed(MouseEvent e) {
         if (e.getButton() == MouseEvent.BUTTON1) {// Button 1 - lewy przycisk myszy
-            if (licznikKlatekDoStrzalu < this.bron.getCzasOdnowienia()) {
-                return;
-            }
-
-            licznikKlatekDoStrzalu = 0;
-            this.pociskiDoWystrzelenia.add(this.strzelaj(e.getX(), e.getY()));
+            this.sprobujWystrzelicPocisk(e.getX(), e.getY());
         }
     }
 

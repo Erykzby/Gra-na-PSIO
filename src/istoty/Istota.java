@@ -20,8 +20,8 @@ public abstract class Istota implements Serializable {
 
     protected Bron bron;
     protected Queue<Pocisk> pociskiDoWystrzelenia = new ArrayDeque<>();
-    protected int licznikKlatekDoStrzalu;
-    
+    protected int licznikKlatekDoStrzalu = 0;
+
     public Istota(int x, int y, int szerokosc, int wysokosc, int predkosc, int HP, Bron bron) {
         this.x = x;
         this.y = y;
@@ -35,11 +35,15 @@ public abstract class Istota implements Serializable {
 
     // Zwraca ruch jaki dana istota chce wykonać
     public abstract Ruch pobierzNastepnyRuch();
+    public abstract void rysuj(Graphics g);
 
     // Wykonuje ruch już skorygowany przez silnik fizyczny
-    public abstract void update(Ruch ruch);
-
-    public abstract void rysuj(Graphics g);
+    public void update(Ruch r) {
+        this.x += r.deltaX;
+        this.y += r.deltaY;
+        this.hitbox.setLocation(this.x, this.y);
+        this.licznikKlatekDoStrzalu++;
+    }
 
     public int getX() {
         return this.x;
@@ -57,41 +61,50 @@ public abstract class Istota implements Serializable {
         return this.wysokosc;
     }
 
-    public int getsrodekX() {
+    public int getSrodekX() {
         return this.x + this.szerokosc / 2;
     }
 
-    public int getsrodekY() {
+    public int getSrodekY() {
         return this.y + this.wysokosc / 2;
     }
 
-    public void zadajObrazenia(int obrazenia) {
-        this.HP -= obrazenia;
-    }
-
-    // w ten sposób zarówno gracz i przeciwnicy strzelają w ten sam sposób co
-    // łatwiej będzie odczytać z poziomu mapy.
-    public Pocisk pobierzPociskDoWystrzelenia() {
-        return this.pociskiDoWystrzelenia.poll();
+    public int getPredkosc() {
+        return this.predkosc;
     }
 
     public int GetHP() {
         return HP;
     }
 
-    public Rectangle getHitbox() {
-        return this.hitbox;
-    }
-
-    public Bron getBron() {
-        return this.bron;
+    public void zadajObrazenia(int obrazenia) {
+        this.HP -= obrazenia;
     }
 
     public boolean czyZyje() {
         return this.HP > 0;
     }
 
-    public int getPredkosc() {
-        return this.predkosc;
+    public Bron getBron() {
+        return this.bron;
+    }
+
+    public Rectangle getHitbox() {
+        return this.hitbox;
+    }
+
+    public Pocisk pobierzPociskDoWystrzelenia() {
+        return this.pociskiDoWystrzelenia.poll();
+    }
+
+    // Jeśli można wystrzelić pocisk to dodajemy go do kolejki
+    public void sprobujWystrzelicPocisk(int celX, int celY) {
+        // Cooldown zablokował strzał
+        if (this.licznikKlatekDoStrzalu < this.bron.getCzasOdnowienia()) {
+            return;
+        }
+
+        this.licznikKlatekDoStrzalu = 0;
+        this.pociskiDoWystrzelenia.add(this.bron.strzelaj(this, celX, celY));
     }
 }
