@@ -3,12 +3,12 @@ package obiekty;
 import java.awt.*;
 
 public abstract class Obiekt {
-    protected int x;
-    protected int y;
+    protected double x;
+    protected double y;
     protected int szerokosc;
     protected int wysokosc;
 
-    public Obiekt(int x, int y, int szerokosc, int wysokosc) {
+    public Obiekt(double x, double y, int szerokosc, int wysokosc) {
         this.x = x;
         this.y = y;
         this.szerokosc = szerokosc;

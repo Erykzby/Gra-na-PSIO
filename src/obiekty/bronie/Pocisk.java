@@ -14,7 +14,7 @@ public class Pocisk extends Obiekt {
     protected double pociskPredkoscY;
     protected int obrazenia;
 
-    public Pocisk(int x, int y, int celX, int celY, int obrazenia, double predkosc, boolean wystrzelonyPrzezGracza) {
+    public Pocisk(double x, double y, int celX, int celY, int obrazenia, double predkosc, boolean wystrzelonyPrzezGracza) {
         super(x, y, Settings.Pocisk.SZEROKOSC, Settings.Pocisk.DLUGOSC); 
         // w przyszłości jeśli będziemy chcieli dać różne wymiary dla różnyh pocisków to 
         // albo będziemy je przekazywać w konstruktorze albo zdefiniujemy w ustawieniach
