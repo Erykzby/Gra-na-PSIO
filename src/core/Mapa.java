@@ -9,15 +9,16 @@ import core.fizyka.SilnikFizyczny;
 
 public class Mapa {
     private boolean czyGraAktywna = false;
-    private final Gracz gracz;
-    private final ArrayList<Pocisk> pociski = new ArrayList<>();
-    private final ArrayList<Przeciwnik> przeciwnicy;
     private final SilnikFizyczny silnikFizyczny;
 
+    private final Gracz gracz;
+    private final ArrayList<Pocisk> pociski = new ArrayList<>();
+    private final ArrayList<Przeciwnik> przeciwnicy = new ArrayList<>();
+
     public Mapa() {
-        this.gracz = KonstruktorIstot.stworzGracza();
-        this.przeciwnicy = KonstruktorIstot.stworzSnajpera(3);
-        this.przeciwnicy.addAll(KonstruktorIstot.stworzStrzelca(3));
+        this.gracz = FabrykaIstot.stworzGracza();
+        this.przeciwnicy.addAll(FabrykaIstot.stworzSnajperow(3));
+        this.przeciwnicy.addAll(FabrykaIstot.stworzStrzelcow(3));
 
         this.silnikFizyczny = new SilnikFizyczny(gracz, przeciwnicy, pociski);
     }
@@ -38,8 +39,7 @@ public class Mapa {
     public boolean czyPrzegrana() { return !gracz.czyZyje(); }
     public boolean czyWygrana() { return gracz.czyZyje() && przeciwnicy.isEmpty(); }
 
-    public Gracz getGracz() { return gracz; }
-    public ArrayList<Przeciwnik> getPrzeciwnicy() { return przeciwnicy; }
-    public ArrayList<Pocisk> getPociski() { return pociski; }
-
+    public Gracz getGracz() { return this.gracz; }
+    public ArrayList<Pocisk> getPociski() { return this.pociski; }
+    public ArrayList<Przeciwnik> getPrzeciwnicy() { return this.przeciwnicy; }
 }
