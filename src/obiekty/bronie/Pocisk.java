@@ -14,23 +14,19 @@ public class Pocisk extends Obiekt {
     protected double pociskPredkoscY;
     protected int obrazenia;
 
-    public Pocisk(int x, int y, int szerokosc, int wysokosc, int celX, int celY, boolean wystrzelonyPrzezGracza, int obrazenia) {
-        super(x, y, szerokosc, wysokosc);
+    public Pocisk(int x, int y, int celX, int celY, int obrazenia, double predkosc, boolean wystrzelonyPrzezGracza) {
+        super(x, y, Settings.Pocisk.SZEROKOSC, Settings.Pocisk.DLUGOSC); 
+        // w przyszłości jeśli będziemy chcieli dać różne wymiary dla różnyh pocisków to 
+        // albo będziemy je przekazywać w konstruktorze albo zdefiniujemy w ustawieniach
+
         this.czyAktywny = true;
         this.celX = celX;
         this.celY = celY;
-        this.wystrzelonyPrzezGracza = wystrzelonyPrzezGracza;
         this.obrazenia = obrazenia;
-
-        this.ustawPredkosc(Settings.Pocisk.PREDKOSC); // domyslna narazie dopoki bron nie ustawi swojej TODO danie tego do konstruktora
+        this.przeliczPredkoscSkladowe(predkosc); 
+        this.wystrzelonyPrzezGracza = wystrzelonyPrzezGracza;
     }
 
-    //Metoda potrzebna, aby poszczególne bronie mogły ustawić własną prędkość pocisku. Trzeba przeliczyć wszystko od nowa
-    public void ustawPredkosc(double nowaPredkosc) {
-        przeliczPredkoscSkladowe(nowaPredkosc);
-    }
-
-    //Wyznacza składowe prędkości X i Y na podstawie aktualnej prędkości oraz kierunku do celu
     private void przeliczPredkoscSkladowe(double predkosc) {
         double c = getDlugosc();
         if (c != 0) {

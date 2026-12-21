@@ -2,7 +2,7 @@ package istoty;
 
 import core.fizyka.Ruch;
 import obiekty.bronie.Pocisk;
-import obiekty.bronie.StrategiaAtaku;
+import obiekty.bronie.Bron;
 
 import java.awt.*;
 import java.io.Serializable;
@@ -16,19 +16,20 @@ public abstract class Istota implements Serializable {
     protected int wysokosc;
     protected int HP;
     protected int predkosc;
-    protected StrategiaAtaku strategiaAtaku;
-    protected Queue<Pocisk> pociskiDoWystrzelenia = new ArrayDeque<>();
-    protected int licznikKlatekDoStrzalu;
     protected Rectangle hitbox;
 
-    public Istota(int x, int y, int szerokosc, int wysokosc, int predkosc, int HP, StrategiaAtaku strategiaAtaku) {
+    protected Bron bron;
+    protected Queue<Pocisk> pociskiDoWystrzelenia = new ArrayDeque<>();
+    protected int licznikKlatekDoStrzalu;
+    
+    public Istota(int x, int y, int szerokosc, int wysokosc, int predkosc, int HP, Bron bron) {
         this.x = x;
         this.y = y;
         this.szerokosc = szerokosc;
         this.wysokosc = wysokosc;
         this.predkosc = predkosc;
         this.HP = HP;
-        this.strategiaAtaku = strategiaAtaku;
+        this.bron = bron;
         this.hitbox = new Rectangle(this.x, this.y, szerokosc, wysokosc);
     }
 
@@ -82,8 +83,8 @@ public abstract class Istota implements Serializable {
         return this.hitbox;
     }
 
-    public StrategiaAtaku getStrategiaAtaku() {
-        return strategiaAtaku;
+    public Bron getBron() {
+        return this.bron;
     }
 
     public boolean czyZyje() {

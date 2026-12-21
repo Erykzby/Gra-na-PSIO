@@ -2,7 +2,7 @@ package istoty;
 
 import core.Settings;
 import core.fizyka.Ruch;
-import obiekty.bronie.StrategiaAtaku;
+import obiekty.bronie.Bron;
 
 import java.awt.*;
 
@@ -20,12 +20,11 @@ public class Przeciwnik extends Istota {
             int szerokosc,
             int wysokosc,
             int HP,
-            StrategiaAtaku strategiaAtaku,
+            Bron bron,
             int moc
-
     ) {
 
-        super(x, y, szerokosc, wysokosc, Settings.Gracz.PREDKOSC - 2, HP, strategiaAtaku);
+        super(x, y, szerokosc, wysokosc, Settings.Gracz.PREDKOSC - 2, HP, bron);
         this.moc = moc;
         this.licznikKlatekDoStrzalu = 0;
         this.AI = new AIPrzeciwnika();
@@ -35,14 +34,13 @@ public class Przeciwnik extends Istota {
         this.nrkroku = 0;
     }
 
-    // Metoda pozwala ustawić lub podmienić strategię ataku w trakcie gry
-    public void ustawStrategieAtaku(StrategiaAtaku nowaStrategia) {
-        this.strategiaAtaku = nowaStrategia;
+    public void setBron(Bron nowaBron) {
+        this.bron = nowaBron;
         this.licznikKlatekDoStrzalu = 0;
     }
 
     public int getObrazenia() {
-        return this.getStrategiaAtaku().getObrazenia();
+        return this.getBron().getObrazenia();
     }
 
     public int getMoc() {
@@ -90,17 +88,17 @@ public class Przeciwnik extends Istota {
 
     // Jeśli można wystrzelić pocisk to dodajemy go do kolejki
     public void sprobujWystrzelicPociskWIstote(Istota cel) {
-        // Sprawdzenie czy na pewno strategia ataku oraz cel istnieją
-        if (strategiaAtaku == null || cel == null) {
+        // Sprawdzenie czy na pewno broń oraz cel istnieją
+        if (this.bron == null || cel == null) {
             return;
         }
 
         // Cooldown zablokował strzał
-        if (++licznikKlatekDoStrzalu < strategiaAtaku.getCzasOdnowienia()) {
+        if (++licznikKlatekDoStrzalu < this.bron.getCzasOdnowienia()) {
             return;
         }
 
         licznikKlatekDoStrzalu = 0;
-        this.pociskiDoWystrzelenia.add(strategiaAtaku.strzelaj(this, cel.getsrodekX(), cel.getsrodekY()));
+        this.pociskiDoWystrzelenia.add(this.bron.strzelaj(this, cel.getsrodekX(), cel.getsrodekY()));
     }
 }

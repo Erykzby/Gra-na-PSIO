@@ -1,7 +1,7 @@
 package istoty;
 
 import obiekty.bronie.Pocisk;
-import obiekty.bronie.StrategiaAtaku;
+import obiekty.bronie.Bron;
 
 import java.awt.*;
 import java.awt.event.KeyEvent;
@@ -14,8 +14,8 @@ import core.fizyka.Ruch;
 public class Gracz extends Istota implements KeyListener, MouseListener {
     private boolean wGore, wDol, wLewo, wPrawo;
 
-    public Gracz(int x, int y, int szerokosc, int wysokosc, int predkosc, int HP, StrategiaAtaku strategiaAtaku) {
-        super(x, y, szerokosc, wysokosc, predkosc, HP, strategiaAtaku);
+    public Gracz(int x, int y, int szerokosc, int wysokosc, int predkosc, int HP, Bron bron) {
+        super(x, y, szerokosc, wysokosc, predkosc, HP, bron);
     }
 
     @Override
@@ -54,7 +54,7 @@ public class Gracz extends Istota implements KeyListener, MouseListener {
     }
 
     public Pocisk strzelaj(int celX, int celY) {
-        return this.strategiaAtaku.strzelaj(this, celX, celY);
+        return this.bron.strzelaj(this, celX, celY);
     }
 
     @Override
@@ -78,7 +78,7 @@ public class Gracz extends Istota implements KeyListener, MouseListener {
     @Override
     public void mousePressed(MouseEvent e) {
         if (e.getButton() == MouseEvent.BUTTON1) {// Button 1 - lewy przycisk myszy
-            if (licznikKlatekDoStrzalu < strategiaAtaku.getCzasOdnowienia()) {
+            if (licznikKlatekDoStrzalu < this.bron.getCzasOdnowienia()) {
                 return;
             }
 

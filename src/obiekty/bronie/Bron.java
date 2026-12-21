@@ -1,10 +1,9 @@
 package obiekty.bronie;
 
-import core.Settings;
 import istoty.Gracz;
 import istoty.Istota;
 
-public abstract class Bron implements StrategiaAtaku {
+public abstract class Bron {
     protected int czasOdnowienia;
     protected double predkoscPocisku;
     protected int obrazenia;
@@ -15,28 +14,22 @@ public abstract class Bron implements StrategiaAtaku {
         this.obrazenia = obrazenia;
     }
 
-    @Override
     public Pocisk strzelaj(Istota strzelajacy, int celX, int celY) {
-        Pocisk pocisk = new Pocisk(
+        return new Pocisk(
                 strzelajacy.getsrodekX(),
                 strzelajacy.getsrodekY(),
-                Settings.Pocisk.SZEROKOSC,
-                Settings.Pocisk.DLUGOSC,
                 celX,
                 celY,
-                strzelajacy instanceof Gracz,
-                this.obrazenia
+                this.obrazenia,
+                this.predkoscPocisku,
+                strzelajacy instanceof Gracz
         );
-        pocisk.ustawPredkosc(this.predkoscPocisku);
-        return pocisk;
     }
 
-    @Override
     public int getCzasOdnowienia() {
         return this.czasOdnowienia;
     }
 
-    @Override
     public int getObrazenia() {
         return this.obrazenia;
     }
