@@ -15,7 +15,7 @@ public class Mapa {
     public Mapa() {
         this.gracz = KonstruktorIstot.stworzGracza();
         this.przeciwnicy = KonstruktorIstot.stworzSnajpera(3);
-        this.przeciwnicy.addAll(KonstruktorIstot.stworzStrzelca(1));
+        this.przeciwnicy.addAll(KonstruktorIstot.stworzStrzelca(3));
     }
 
     public void update() {

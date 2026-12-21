@@ -7,6 +7,7 @@ import core.grafika.panele.PanelGry;
 import core.grafika.panele.PanelMenu;
 import core.grafika.panele.PanelStatystyka;
 import core.grafika.panele.UIPanel;
+import core.Klawiatura;
 
 import javax.swing.*;
 import java.awt.*;
@@ -27,6 +28,7 @@ public class Ekran extends JPanel {
         this.addKeyListener(mapa.getGracz());
         this.addMouseListener(mapa.getGracz());
         this.addMouseListener(new Mysz(silnikGraficzny));
+        this.addKeyListener(new Klawiatura(this));
 
         UIPanel panelMenu = new PanelMenu(this);
         UIPanel panelGry = new PanelGry(mapa.getGracz(), mapa.getPrzeciwnicy(), mapa.getPociski());

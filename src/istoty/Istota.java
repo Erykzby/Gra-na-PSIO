@@ -75,4 +75,5 @@ public abstract class Istota implements Serializable, ObiektZPozycjaNaMapie {
     public StrategiaAtaku getStrategiaAtaku() {
         return strategiaAtaku;
     }
+
 }

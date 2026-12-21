@@ -8,7 +8,7 @@ public class Main {
         window.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);//Konieczna linia, żeby po zamknięciu okna program na pewno się skończył
 
         Ekran ekran = new Ekran();
-
+    
         window.add(ekran);//Wstawianie panelu do okna
         window.pack();//Dopasowanie wymiarów
         window.setLocationRelativeTo(null);//Wyśrodkowanie okna na środku ekranu

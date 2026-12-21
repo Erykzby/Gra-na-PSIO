@@ -5,18 +5,26 @@ import istoty.Gracz;
 import istoty.Przeciwnik;
 import obiekty.bronie.Pocisk;
 
+import javax.imageio.ImageIO;
 import java.awt.*;
+import java.awt.image.BufferedImage;
+import java.io.File;
+import java.io.IOException;
 import java.util.ArrayList;
 
 public class PanelGry extends UIPanel {
     private Gracz gracz;
     private ArrayList<Przeciwnik> przeciwnicy;
     private ArrayList<Pocisk> pociski;
+    private BufferedImage tlo;
 
     public PanelGry(Gracz gracz, ArrayList<Przeciwnik> przeciwnicy, ArrayList<Pocisk> pociski) {
         this.gracz = gracz;
         this.przeciwnicy = przeciwnicy;
         this.pociski = pociski;
+
+        getTlo();
+
     }
 
     @Override
@@ -34,11 +42,23 @@ public class PanelGry extends UIPanel {
             p.rysuj(g2d);
         }
 
-        g2d.dispose();
     }
 
     private void rysujTlo(Graphics2D g2d) {
-        g2d.setColor(Color.LIGHT_GRAY);
-        g2d.fillRect(0, 0, Settings.Mapa.SZEROKOSC, Settings.Mapa.WYSOKOSC);
+
+        if (tlo != null) {
+            g2d.drawImage(tlo, 0, 0, Settings.Mapa.SZEROKOSC, Settings.Mapa.WYSOKOSC, null);
+        } else {
+            g2d.setColor(Color.LIGHT_GRAY);
+            g2d.fillRect(0, 0, Settings.Mapa.SZEROKOSC, Settings.Mapa.WYSOKOSC);
+        }
+    }
+
+    public void getTlo(){
+        try{
+            this.tlo = ImageIO.read(new File("src/core/grafika/images/tlo_gry.jpg"));
+        }catch (IOException e){
+            e.getMessage();
+        }
     }
 }
