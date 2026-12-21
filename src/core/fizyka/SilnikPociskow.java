@@ -62,7 +62,7 @@ public class SilnikPociskow implements PodSilnikFizyczny {
     }
 
     private boolean czyPozaMapa(Pocisk pocisk) {
-        return this.czyPozaMapaWOsiX(pocisk.getsrodekX()) || this.czyPozaMapaWOsiY(pocisk.getsrodekY());
+        return this.czyPozaMapaWOsiX(pocisk.getSrodekX()) || this.czyPozaMapaWOsiY(pocisk.getSrodekY());
     }
 
     private boolean czyPozaMapaWOsiX(double x) {
@@ -96,7 +96,7 @@ public class SilnikPociskow implements PodSilnikFizyczny {
     }
 
     private boolean czyKolizja(Pocisk pocisk, Istota istota) {
-        return istota.getHitbox().contains(pocisk.getsrodekX(), pocisk.getsrodekY());
+        return istota.getHitbox().contains(pocisk.getSrodekX(), pocisk.getSrodekY());
     }
 
     private void usunNieaktywnePociski() {

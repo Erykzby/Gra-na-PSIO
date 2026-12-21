@@ -53,8 +53,8 @@ public class Gracz extends Istota implements KeyListener, MouseListener {
         g.fillRect(this.x, this.y, this.szerokosc, this.wysokosc);
     }
 
-    public Pocisk strzelaj(double celX, double celY) {
-        return this.strategiaAtaku.atakuj(this, celX, celY);
+    public Pocisk strzelaj(int celX, int celY) {
+        return this.strategiaAtaku.strzelaj(this, celX, celY);
     }
 
     @Override

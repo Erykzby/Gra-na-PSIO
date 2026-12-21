@@ -4,9 +4,7 @@ import core.Settings;
 import istoty.Gracz;
 import istoty.Istota;
 
-import java.io.Serializable;
-
-public abstract class Bron implements Serializable {//Narazie łatwiej będzie jeśli jeszcze nie będzie dziedziczyć po Obiekcie
+public abstract class Bron implements StrategiaAtaku {
     protected int czasOdnowienia;
     protected double predkoscPocisku;
     protected int obrazenia;
@@ -17,8 +15,8 @@ public abstract class Bron implements Serializable {//Narazie łatwiej będzie j
         this.obrazenia = obrazenia;
     }
 
-    //Tworzenie i zwracanie pocisku
-    protected Pocisk strzelaj(Istota strzelajacy, double celX, double celY, double predkosc, int obrazenia) {
+    @Override
+    public Pocisk strzelaj(Istota strzelajacy, int celX, int celY) {
         Pocisk pocisk = new Pocisk(
                 strzelajacy.getsrodekX(),
                 strzelajacy.getsrodekY(),
@@ -27,13 +25,19 @@ public abstract class Bron implements Serializable {//Narazie łatwiej będzie j
                 celX,
                 celY,
                 strzelajacy instanceof Gracz,
-                obrazenia
+                this.obrazenia
         );
-        pocisk.ustawPredkosc(predkosc);
+        pocisk.ustawPredkosc(this.predkoscPocisku);
         return pocisk;
     }
 
-    public int getCzasOdnowieniaBazowy() {
-        return czasOdnowienia;
+    @Override
+    public int getCzasOdnowienia() {
+        return this.czasOdnowienia;
+    }
+
+    @Override
+    public int getObrazenia() {
+        return this.obrazenia;
     }
 }

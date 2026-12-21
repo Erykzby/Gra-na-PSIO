@@ -101,6 +101,6 @@ public class Przeciwnik extends Istota {
         }
 
         licznikKlatekDoStrzalu = 0;
-        this.pociskiDoWystrzelenia.add(strategiaAtaku.atakuj(this, cel.getsrodekX(), cel.getsrodekY()));
+        this.pociskiDoWystrzelenia.add(strategiaAtaku.strzelaj(this, cel.getsrodekX(), cel.getsrodekY()));
     }
 }

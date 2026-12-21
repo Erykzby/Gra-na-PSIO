@@ -56,11 +56,11 @@ public abstract class Istota implements Serializable {
         return this.wysokosc;
     }
 
-    public double getsrodekX() {
+    public int getsrodekX() {
         return this.x + this.szerokosc / 2;
     }
 
-    public double getsrodekY() {
+    public int getsrodekY() {
         return this.y + this.wysokosc / 2;
     }
 
