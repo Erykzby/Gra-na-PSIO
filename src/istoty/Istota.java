@@ -107,4 +107,8 @@ public abstract class Istota implements Serializable {
         this.licznikKlatekDoStrzalu = 0;
         this.pociskiDoWystrzelenia.add(this.bron.strzelaj(this, celX, celY));
     }
+
+    public void setPredkosc(int predkosc) {
+        this.predkosc = predkosc;
+    }
 }

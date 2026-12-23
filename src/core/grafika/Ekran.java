@@ -31,7 +31,7 @@ public class Ekran extends JPanel {
         this.addKeyListener(new Klawiatura(this));
 
         UIPanel panelMenu = new PanelMenu(this);
-        UIPanel panelGry = new PanelGry(mapa.getGracz(), mapa.getPrzeciwnicy(), mapa.getPociski());
+        UIPanel panelGry = new PanelGry(mapa.getGracz(), mapa.getPrzeciwnicy(), mapa.getPociski(), mapa.getPrzeszkody());
         UIPanel panelStatystyki = new PanelStatystyka(this);
 
         silnikGraficzny.dodajPanel("gra", panelGry);

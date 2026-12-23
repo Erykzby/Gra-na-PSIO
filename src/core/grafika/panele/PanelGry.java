@@ -4,6 +4,7 @@ import core.Settings;
 import istoty.Gracz;
 import istoty.Przeciwnik;
 import obiekty.bronie.Pocisk;
+import obiekty.przeszkody.Przeszkoda;
 
 import javax.imageio.ImageIO;
 import java.awt.*;
@@ -16,12 +17,14 @@ public class PanelGry extends UIPanel {
     private Gracz gracz;
     private ArrayList<Przeciwnik> przeciwnicy;
     private ArrayList<Pocisk> pociski;
+    private ArrayList<Przeszkoda> przeszkody;
     private BufferedImage tlo;
 
-    public PanelGry(Gracz gracz, ArrayList<Przeciwnik> przeciwnicy, ArrayList<Pocisk> pociski) {
+    public PanelGry(Gracz gracz, ArrayList<Przeciwnik> przeciwnicy, ArrayList<Pocisk> pociski, ArrayList<Przeszkoda> przeszkody) {
         this.gracz = gracz;
         this.przeciwnicy = przeciwnicy;
         this.pociski = pociski;
+        this.przeszkody = przeszkody;
 
         getTlo();
 
@@ -40,6 +43,9 @@ public class PanelGry extends UIPanel {
 
         for (Pocisk p : pociski) {
             p.rysuj(g2d);
+        }
+        for (Przeszkoda przeszkoda : przeszkody){
+            przeszkoda.rysuj(g2d);
         }
 
     }
