@@ -41,7 +41,7 @@ public class Gracz extends Istota implements KeyListener, MouseListener {
 
     @Override
     public void rysuj(Graphics g) {
-        g.setColor(Color.CYAN);
+        g.setColor(Color.BLACK);
         g.fillRect(this.x, this.y, this.szerokosc, this.wysokosc);
     }
 
