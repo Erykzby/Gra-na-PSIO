@@ -16,7 +16,7 @@ public class Ekran extends JPanel {
     private final Mapa mapa;
     private final SilnikGraficzny silnikGraficzny = new SilnikGraficzny();
     private final UIGracza UI;
-    private final Timer timer;
+    private volatile boolean Dziala;
 
     public Ekran() {
         this.mapa = new Mapa();
@@ -39,17 +39,30 @@ public class Ekran extends JPanel {
         silnikGraficzny.dodajPanel("statystyka", panelStatystyki);
         silnikGraficzny.zmienPanel("menu");
 
-        timer = new Timer(16, e -> {
-            mapa.update();
-            sprawdzStanGry();
-            repaint();
-        });
-        timer.start();
-
         UI = new UIGracza(mapa.getGracz().GetHP());
         this.add(UI, BorderLayout.CENTER);
         UI.setVisible(false);
+        Dziala = true;
+        new Thread(this::start).start();
 
+
+    }
+    //nowy trochę lepszy timer niż ten wbudowany, ale też bardziej obciązający procka, naiwyżej się wytnie
+    public void start(){
+        double KlatkaDlug = 1000000000.0/60.0;
+        double czyklatka = 0;
+        double PoprzedniaKlatka = System.nanoTime();
+        while (Dziala){
+            double teraz = System.nanoTime();
+            czyklatka = (teraz-PoprzedniaKlatka)/KlatkaDlug;
+            if(czyklatka >=1){
+                mapa.update();
+                sprawdzStanGry();
+                repaint();
+                PoprzedniaKlatka +=KlatkaDlug;
+            }
+
+        }
     }
 
     private void sprawdzStanGry() {
@@ -60,10 +73,10 @@ public class Ekran extends JPanel {
         UI.aktualizuj(mapa.getGracz().GetHP());
 
         if (mapa.czyPrzegrana()) {
-            timer.stop();
+            Dziala = false;
             JOptionPane.showMessageDialog(this, "Game Over, you died");
         } else if (mapa.czyWygrana()) {
-            timer.stop();
+            Dziala = false;
             JOptionPane.showMessageDialog(this, "You won");
         }
     }
@@ -72,6 +85,7 @@ public class Ekran extends JPanel {
     protected void paintComponent(Graphics g) {
         super.paintComponent(g);
         silnikGraficzny.rysuj((Graphics2D) g);
+        Toolkit.getDefaultToolkit().sync();
     }
 
     public void startGry() {
