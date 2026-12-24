@@ -8,9 +8,13 @@ import istoty.Gracz;
 import istoty.Przeciwnik;
 import obiekty.bronie.Pistolet;
 import obiekty.bronie.Snajperka;
+import obiekty.przeszkody.Bloto;
+import obiekty.przeszkody.Ciernie;
+import obiekty.przeszkody.Przeszkoda;
+import obiekty.przeszkody.StogSiana;
 
 // Wzorzec projektowy prosta fabryka (statyczne metody wytwórcze)
-public class FabrykaIstot {
+public class Fabryka {
     private static final Random random = new Random();
     private static double mnoznik = 1; // po każdum poziomie mnożymy to na stałą w Settings, żeby przeciwnycy byli silniejsi
 
@@ -55,4 +59,25 @@ public class FabrykaIstot {
                 (int) (15 * mnoznik),
                 new Snajperka());
     }
+
+    public static Przeszkoda stworzStogSiana(){
+        return (Przeszkoda) new StogSiana(
+                random.nextInt(1, 500),
+                random.nextInt(1, 500)
+        );
+    }
+    public static Przeszkoda stworzBloto(){
+        return (Przeszkoda) new Bloto(
+                random.nextInt(1, 500),
+                random.nextInt(1, 500)
+        );
+    }
+
+    public static Przeszkoda stworzCiernie(){
+        return (Przeszkoda)  new Ciernie(
+                random.nextInt(1, 500),
+                random.nextInt(1, 500)
+        );
+    }
+
 }

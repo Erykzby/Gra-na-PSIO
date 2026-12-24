@@ -6,6 +6,7 @@ import obiekty.bronie.Pocisk;
 import java.util.ArrayList;
 
 import core.fizyka.SilnikFizyczny;
+import obiekty.przeszkody.Przeszkoda;
 
 public class Mapa {
     private boolean czyGraAktywna = false;
@@ -14,13 +15,16 @@ public class Mapa {
     private final Gracz gracz;
     private final ArrayList<Pocisk> pociski = new ArrayList<>();
     private final ArrayList<Przeciwnik> przeciwnicy = new ArrayList<>();
+    private final ArrayList<Przeszkoda> przeszkody = new ArrayList<>();
 
     public Mapa() {
-        this.gracz = FabrykaIstot.stworzGracza();
-        this.przeciwnicy.addAll(FabrykaIstot.stworzSnajperow(3));
-        this.przeciwnicy.addAll(FabrykaIstot.stworzStrzelcow(3));
+        this.gracz = Fabryka.stworzGracza();
+        this.przeciwnicy.addAll(Fabryka.stworzSnajperow(1));
+        this.przeciwnicy.addAll(Fabryka.stworzStrzelcow(1));
+        this.przeszkody.add(Fabryka.stworzBloto());
+        this.przeszkody.add(Fabryka.stworzCiernie());
 
-        this.silnikFizyczny = new SilnikFizyczny(gracz, przeciwnicy, pociski);
+        this.silnikFizyczny = new SilnikFizyczny(gracz, przeciwnicy, pociski, przeszkody);
     }
 
     public void update() {
@@ -42,4 +46,5 @@ public class Mapa {
     public Gracz getGracz() { return this.gracz; }
     public ArrayList<Pocisk> getPociski() { return this.pociski; }
     public ArrayList<Przeciwnik> getPrzeciwnicy() { return this.przeciwnicy; }
+    public ArrayList<Przeszkoda> getPrzeszkody() { return przeszkody; }
 }

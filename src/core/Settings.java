@@ -40,4 +40,23 @@ public final class Settings {
         public static final int obrazeniaPistoleta = 5;
         public static final int obrazeniaSnajperki = 20;
     }
+
+    public static final class Przeszkody{
+        public static final class StogSiana{
+            public static final int szerokosc = 50;
+            public static final int dlugosc = 50;
+        }
+        public static final class Bloto{
+            public static final int zmianaPredkosci = 3;
+            public static final int szerokosc = 50;
+            public static final int dlugosc = 50;
+            public static final int czasOdnowienia = 10000;
+        }
+        public static final class Ciernie{
+            public static final int szerokosc = 50;
+            public static final int dlugosc = 50;
+            public static final int obrazenia = 1;
+            public static final int czasOdnowienia = 100;
+        }
+    }
 }
