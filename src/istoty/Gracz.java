@@ -1,22 +1,28 @@
 package istoty;
 
 import obiekty.bronie.Bron;
+import core.grafika.animacje.animacjegracza;
 
 import java.awt.*;
-import java.awt.event.KeyEvent;
-import java.awt.event.KeyListener;
-import java.awt.event.MouseEvent;
-import java.awt.event.MouseListener;
+import java.awt.event.*;
+import java.awt.image.BufferedImage;
+import java.io.IOException;
 
 import core.Settings;
 import core.fizyka.Ruch;
 
-public class Gracz extends Istota implements KeyListener, MouseListener {
+import javax.imageio.ImageIO;
+
+public class Gracz extends Istota implements KeyListener, MouseListener, MouseMotionListener {
     private boolean wGore, wDol, wLewo, wPrawo;
+    private int myszX, myszY;
+    private animacjegracza animacje;
 
     public Gracz(int x, int y, Bron bron) {
         super(x, y, Settings.Gracz.ROZMIAR, Settings.Gracz.ROZMIAR, Settings.Gracz.PREDKOSC, Settings.Gracz.MAX_HP, bron);
+        animacje = new animacjegracza();
     }
+
 
     @Override
     public Ruch pobierzNastepnyRuch() {
@@ -41,8 +47,7 @@ public class Gracz extends Istota implements KeyListener, MouseListener {
 
     @Override
     public void rysuj(Graphics g) {
-        g.setColor(Color.BLACK);
-        g.fillRect(this.x, this.y, this.szerokosc, this.wysokosc);
+        animacje.rysuj(g, this.x, this.y, myszX, myszY, wGore, wDol, wLewo, wPrawo);
     }
 
     @Override
@@ -68,6 +73,14 @@ public class Gracz extends Istota implements KeyListener, MouseListener {
         if (e.getButton() == MouseEvent.BUTTON1) {// Button 1 - lewy przycisk myszy
             this.sprobujWystrzelicPocisk(e.getX(), e.getY());
         }
+    }
+    public void mouseMoved(MouseEvent e ){
+        myszX = e.getX();
+        myszY = e.getY();
+    }
+    public void mouseDragged(MouseEvent e){
+        myszX = e.getX();
+        myszY = e.getY();
     }
 
     // Niepotrzebne nam, ale wymagane przez implementację interfejsu

@@ -29,6 +29,7 @@ public class Ekran extends JPanel {
         this.addMouseListener(mapa.getGracz());
         this.addMouseListener(new Mysz(silnikGraficzny));
         this.addKeyListener(new Klawiatura(this));
+        this.addMouseMotionListener(mapa.getGracz());
 
         UIPanel panelMenu = new PanelMenu(this);
         UIPanel panelGry = new PanelGry(mapa.getGracz(), mapa.getPrzeciwnicy(), mapa.getPociski());

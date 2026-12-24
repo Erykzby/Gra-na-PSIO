@@ -11,7 +11,7 @@ public final class Settings {
     }
 
     public static final class Gracz {
-        public static final int MAX_HP = 100;
+        public static final int MAX_HP = 1000000;
         public static final int ROZMIAR = 40;
         public static final int PREDKOSC = 5;
     }

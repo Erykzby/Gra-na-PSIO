@@ -11,6 +11,9 @@ public class Przeciwnik extends Istota {
     private int licznikdokoncakroku = 0;
     private int licznikdokoncadrogi = 0;
     private int nrkroku = 0;
+    private int ruchx; //kierunek ruchu jest mi potrzebny do animacji;
+    private int ruchy;
+
 
     public Przeciwnik(int x, int y, int szerokosc, int wysokosc, int HP, Bron bron) {
         super(x, y, szerokosc, wysokosc, Settings.Gracz.PREDKOSC - 2, HP, bron);
@@ -42,7 +45,8 @@ public class Przeciwnik extends Istota {
             licznikdokoncadrogi = 0;
             nrkroku = 0;
         }
-
+        ruchx = r.deltaX;
+        ruchy = r.deltaY;
         return r;
     }
 
