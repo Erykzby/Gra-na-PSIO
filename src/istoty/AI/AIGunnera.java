@@ -1,16 +1,16 @@
-package istoty;
+package istoty.AI;
 
 import java.util.ArrayList;
 import java.util.Random;
 
-public class AIPrzeciwnika {
+public class AIGunnera {
     public static Random random = new Random();
     //AI działa na zasadzie generowania losowej listy poleceń ruchu (ścieżki) dla przeciwnika przez nastepne 5 sekund
     private static final int dlugoscwykonywaniadrogi = 300;
     private static final int mnoznikwykonywaniaczynnosci = 30;
-    ArrayList<ArrayList<Integer>> listakrokow;
+    public ArrayList<ArrayList<Integer>> listakrokow;
 
-    public AIPrzeciwnika() {
+    public AIGunnera() {
         listakrokow = new ArrayList<ArrayList<Integer>>();
     }
 

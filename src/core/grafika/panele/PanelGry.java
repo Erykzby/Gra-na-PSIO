@@ -38,6 +38,7 @@ public class PanelGry extends UIPanel {
         gracz.rysuj(g2d);
 
         for (Przeciwnik przeciwnik : przeciwnicy) {
+            przeciwnik.pobierzPozycjeGracza(gracz.getX(), gracz.getY());
             przeciwnik.rysuj(g2d);
         }
 

@@ -1,25 +1,30 @@
 package istoty;
 
-import core.Settings;
 import core.fizyka.Ruch;
+import istoty.AI.AIGunnera;
 import obiekty.bronie.Bron;
-
+import core.grafika.animacje.Animacje;
 import java.awt.*;
 
+
 public class Przeciwnik extends Istota {
-    private final AIPrzeciwnika AI;
+    private final AIGunnera AI;
+    private Animacje animacje;
     private int licznikdokoncakroku = 0;
     private int licznikdokoncadrogi = 0;
     private int nrkroku = 0;
     private int ruchx; //kierunek ruchu jest mi potrzebny do animacji;
     private int ruchy;
+    private int graczx;
+    private int graczy;
 
 
-    public Przeciwnik(int x, int y, int szerokosc, int wysokosc, int HP, Bron bron) {
-        super(x, y, szerokosc, wysokosc, Settings.Gracz.PREDKOSC - 2, HP, bron);
+    public Przeciwnik(int x, int y, int szerokosc, int wysokosc,int predkosc, int HP, Bron bron, AIGunnera ai,Animacje animacje ) {
+        super(x, y, szerokosc, wysokosc, predkosc, HP, bron);
 
-        this.AI = new AIPrzeciwnika();
-        this.AI.generujtrase();
+        this.AI = ai;
+        this.animacje = animacje;
+        ai.generujtrase();
     }
 
     public void setBron(Bron nowaBron) {
@@ -52,11 +57,11 @@ public class Przeciwnik extends Istota {
 
     @Override
     public void rysuj(Graphics g) {
-        // Tymczasowy prostokąt dla przeciwnika przed wstawieniem pixel arta
-        g.setColor(Color.RED);
-        g.fillRect(this.x, this.y, this.szerokosc, this.wysokosc);
-        // tymczasowe wyswietlanie HP przeciwnika dla zobrazowaniassssssssa
-        g.setColor(Color.BLACK);
-        g.drawString("" + this.HP, (this.x + this.getSrodekX()) / 2, this.getSrodekY());
+
+        animacje.rysuj(g, this.x, this.y, graczx, graczy, ruchx, ruchy);
+    }
+    public void pobierzPozycjeGracza(int x, int y){
+        this.graczx = x;
+        this.graczy = y;
     }
 }

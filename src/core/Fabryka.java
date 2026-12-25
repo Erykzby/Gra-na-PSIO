@@ -4,6 +4,11 @@ import java.util.Random;
 import java.util.ArrayList;
 import java.util.List;
 
+import core.grafika.animacje.AnimacjeGunnera;
+import core.grafika.animacje.AnimacjeSnajpera;
+import istoty.AI.AIGunnera;
+import core.grafika.animacje.Animacje;
+import core.grafika.animacje.animacjegracza;
 import istoty.Gracz;
 import istoty.Przeciwnik;
 import obiekty.bronie.Pistolet;
@@ -46,8 +51,11 @@ public class Fabryka {
                 200 + random.nextInt(1, 5) * 50,
                 Settings.Gunner.ROZMIAR,
                 Settings.Gunner.ROZMIAR,
+                Settings.Gunner.PREDKOSC,
                 (int) (10 * mnoznik),
-                new Pistolet());
+                new Pistolet(),
+                new AIGunnera(),
+                new AnimacjeGunnera());
     }
 
     public static Przeciwnik stworzSnajpera() {
@@ -56,8 +64,11 @@ public class Fabryka {
                 200 + random.nextInt(1, 5) * 50,
                 Settings.Gunner.ROZMIAR,
                 Settings.Gunner.ROZMIAR,
+                Settings.Gunner.PREDKOSC,
                 (int) (15 * mnoznik),
-                new Snajperka());
+                new Snajperka(),
+                new AIGunnera(),
+                new AnimacjeSnajpera());
     }
 
     public static Przeszkoda stworzStogSiana(){
