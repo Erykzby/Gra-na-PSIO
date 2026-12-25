@@ -27,6 +27,7 @@ public class Bloto extends Pulapka {
     void aktywujEfekt(Gracz gracz) {
         if(!getCzyBylaKolizja()){
             gracz.setPredkosc((gracz.getPredkosc() - Settings.Przeszkody.Bloto.zmianaPredkosci));
+            this.setCzyBylaKolizja(true);
         }
 
     }
