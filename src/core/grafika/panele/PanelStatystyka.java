@@ -15,9 +15,9 @@ public class PanelStatystyka extends UIPanel{
         this.przyciskCofnij = new PrzyciskWMenu(30, 700, "Cofnij", Color.MAGENTA, Settings.PrzyciskWMenu.zaokrąglenie);
     }
     @Override
-    public void rysuj(Graphics2D g) {
+    public void rysuj(Graphics2D g,int rozmiarEkranuX, int rozmiarEkranuY) {
         g.setColor(Color.darkGray);
-        g.fillRect(0, 0, Settings.Mapa.SZEROKOSC, Settings.Mapa.WYSOKOSC);
+        g.fillRect(0, 0, rozmiarEkranuX, rozmiarEkranuY);
 
         g.setFont(new Font("Arial", Font.BOLD, 28));
         g.setColor(Color.WHITE);

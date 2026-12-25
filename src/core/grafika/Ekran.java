@@ -17,10 +17,12 @@ public class Ekran extends JPanel {
     private final SilnikGraficzny silnikGraficzny = new SilnikGraficzny();
     private final UIGracza UI;
     private volatile boolean Dziala;
-
+    private int rozmiarX = getWidth();
+    private int rozmiarY = getHeight();
     public Ekran() {
         this.mapa = new Mapa();
 
+        this.setBackground(Color.BLACK);
         this.setPreferredSize(new Dimension(Settings.Mapa.SZEROKOSC, Settings.Mapa.WYSOKOSC));
         this.setLayout(new BorderLayout());
         this.setFocusable(true);
@@ -30,6 +32,7 @@ public class Ekran extends JPanel {
         this.addMouseListener(new Mysz(silnikGraficzny));
         this.addKeyListener(new Klawiatura(this));
         this.addMouseMotionListener(mapa.getGracz());
+        this.addMouseWheelListener(mapa.getGracz());
 
         UIPanel panelMenu = new PanelMenu(this);
         UIPanel panelGry = new PanelGry(mapa.getGracz(), mapa.getPrzeciwnicy(), mapa.getPociski(), mapa.getPrzeszkody());
@@ -57,9 +60,9 @@ public class Ekran extends JPanel {
             double teraz = System.nanoTime();
             czyklatka = (teraz-PoprzedniaKlatka)/KlatkaDlug;
             if(czyklatka >=1){
+                repaint();
                 mapa.update();
                 sprawdzStanGry();
-                repaint();
                 PoprzedniaKlatka +=KlatkaDlug;
             }
 
@@ -84,8 +87,10 @@ public class Ekran extends JPanel {
 
     @Override
     protected void paintComponent(Graphics g) {
+        rozmiarX = getWidth();
+        rozmiarY = getHeight();
         super.paintComponent(g);
-        silnikGraficzny.rysuj((Graphics2D) g);
+        silnikGraficzny.rysuj((Graphics2D) g, rozmiarX, rozmiarY);
         Toolkit.getDefaultToolkit().sync();
     }
 

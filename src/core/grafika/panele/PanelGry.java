@@ -20,6 +20,7 @@ public class PanelGry extends UIPanel {
     private ArrayList<Przeszkoda> przeszkody;
     private BufferedImage tlo;
 
+
     public PanelGry(Gracz gracz, ArrayList<Przeciwnik> przeciwnicy, ArrayList<Pocisk> pociski, ArrayList<Przeszkoda> przeszkody) {
         this.gracz = gracz;
         this.przeciwnicy = przeciwnicy;
@@ -31,8 +32,15 @@ public class PanelGry extends UIPanel {
     }
 
     @Override
-    public void rysuj(Graphics2D g) {
+    public void rysuj(Graphics2D g, int rozmiarEkranuX, int rozmiarEkranuY) {
+        gracz.aktualizujRozmiarEkranu(rozmiarEkranuX, rozmiarEkranuY);
         Graphics2D g2d = (Graphics2D) g.create(); //bez tego nie działa UIGracza
+        int kameraX = gracz.getSrodekX() , kameraY = gracz.getSrodekY() ;
+        g2d.translate(rozmiarEkranuX/2,  rozmiarEkranuY/2);
+        g2d.scale(gracz.getZoom(),gracz.getZoom() );
+        g2d.translate(-kameraX, -kameraY);
+
+
 
         rysujTlo(g2d);
         gracz.rysuj(g2d);
@@ -48,6 +56,9 @@ public class PanelGry extends UIPanel {
         for (Przeszkoda przeszkoda : przeszkody){
             przeszkoda.rysuj(g2d);
         }
+
+        g2d.dispose();
+
 
     }
 

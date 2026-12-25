@@ -24,9 +24,9 @@ public class SilnikGraficzny {
         }
     }
 
-    public void rysuj(Graphics2D g) {
+    public void rysuj(Graphics2D g, int rozmiarEkranuX, int rozmiarEkranuY) {
         if (aktualnyPanel != null) {
-            aktualnyPanel.rysuj(g);
+            aktualnyPanel.rysuj(g, rozmiarEkranuX, rozmiarEkranuY);
         }
     }
 

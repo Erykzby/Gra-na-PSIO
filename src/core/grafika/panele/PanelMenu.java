@@ -22,9 +22,9 @@ public class PanelMenu extends UIPanel {
     }
 
     @Override
-    public void rysuj(Graphics2D g) {;
+    public void rysuj(Graphics2D g, int rozmiarEkranuX, int rozmiarEkranuY) {;
         g.setColor(Color.darkGray);
-        g.fillRect(0, 0, Settings.Mapa.SZEROKOSC, Settings.Mapa.WYSOKOSC);
+        g.fillRect(0, 0, rozmiarEkranuX, rozmiarEkranuY);
 
         przyciskGraj.rysujPrzycisk(g);
         przyciskStatystyka.rysujPrzycisk(g);

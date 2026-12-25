@@ -13,10 +13,11 @@ import core.fizyka.Ruch;
 
 import javax.imageio.ImageIO;
 
-public class Gracz extends Istota implements KeyListener, MouseListener, MouseMotionListener {
+public class Gracz extends Istota implements KeyListener, MouseListener, MouseMotionListener, MouseWheelListener {
     private boolean wGore, wDol, wLewo, wPrawo;
-    private int myszX, myszY;
+    private int myszX, myszY, rozmiarEkranuX, rozmiarEkranuY;
     private animacjegracza animacje;
+     private double zoom = 1;
 
     public Gracz(int x, int y, Bron bron) {
         super(x, y, Settings.Gracz.ROZMIAR, Settings.Gracz.ROZMIAR, Settings.Gracz.PREDKOSC, Settings.Gracz.MAX_HP, bron);
@@ -47,7 +48,19 @@ public class Gracz extends Istota implements KeyListener, MouseListener, MouseMo
 
     @Override
     public void rysuj(Graphics g) {
-        animacje.rysuj(g, this.x, this.y, myszX, myszY, wGore, wDol, wLewo, wPrawo);
+        animacje.rysuj(g, this.x , this.y ,  getKameraX(myszX), getKameraY(myszY), wGore, wDol, wLewo, wPrawo);
+    }
+    private int getKameraX(int ekranX) {
+        return (int) ((ekranX - rozmiarEkranuX / 2.0) / zoom + this.getSrodekX());
+    }
+
+    private int getKameraY(int ekranY) {
+        return (int) ((ekranY - rozmiarEkranuY / 2.0) / zoom + this.getSrodekY());
+    }
+    public double getZoom(){ return zoom;}
+    public void aktualizujRozmiarEkranu(int rozmiarEkranuX, int rozmiarEkranuY){
+        this.rozmiarEkranuX = rozmiarEkranuX;
+        this.rozmiarEkranuY = rozmiarEkranuY;
     }
 
     @Override
@@ -71,16 +84,38 @@ public class Gracz extends Istota implements KeyListener, MouseListener, MouseMo
     @Override
     public void mousePressed(MouseEvent e) {
         if (e.getButton() == MouseEvent.BUTTON1) {// Button 1 - lewy przycisk myszy
-            this.sprobujWystrzelicPocisk(e.getX(), e.getY());
+
+            this.sprobujWystrzelicPocisk(getKameraX(e.getX()), getKameraY(e.getY()));
         }
     }
+    @Override
     public void mouseMoved(MouseEvent e ){
-        myszX = e.getX();
-        myszY = e.getY();
+        myszX = e.getX() ;
+        myszY = e.getY() ;
     }
+    @Override
     public void mouseDragged(MouseEvent e){
-        myszX = e.getX();
-        myszY = e.getY();
+        myszX = e.getX() ;
+        myszY = e.getY() ;
+    }
+    public void mouseWheelMoved(MouseWheelEvent e){
+        int kierunek = e.getWheelRotation();
+
+        if(kierunek < 0){
+            while(kierunek <0) {
+                if (zoom <= 0.5) zoom = 0.5;
+                else zoom -=0.1;
+                kierunek++;
+            }
+        }
+        else {
+            while (kierunek > 0) {
+                if (zoom >= 4) zoom = 4;
+                else zoom +=0.1;
+                kierunek--;
+
+            }
+        }
     }
 
     // Niepotrzebne nam, ale wymagane przez implementację interfejsu

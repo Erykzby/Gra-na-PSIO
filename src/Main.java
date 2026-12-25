@@ -1,6 +1,7 @@
 import core.grafika.Ekran;
 
 import javax.swing.*;
+import java.awt.*;
 
 public class Main {
     void main() {
@@ -9,12 +10,12 @@ public class Main {
         window.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);//Konieczna linia, żeby po zamknięciu okna program na pewno się skończył
 
         Ekran ekran = new Ekran();
-    
+
         window.add(ekran);//Wstawianie panelu do okna
-        window.pack();//Dopasowanie wymiarów
+        window.pack();//Dopasowanie wymiarów po wyjściu z fullscreen
         window.setLocationRelativeTo(null);//Wyśrodkowanie okna na środku ekranu
+        window.setExtendedState(JFrame.MAXIMIZED_BOTH); // okno domyślnie ustawia się na fulscreen, mozna już je resizować
         window.setVisible(true);//Okno widoczne dla użytkownika (domyślnie jest ukryte)
-        window.setResizable(false);//Blokada przeciw zmianie rozmiaru okna myszą
 
     }
 }

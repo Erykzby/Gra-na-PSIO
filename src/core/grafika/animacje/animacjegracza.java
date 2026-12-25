@@ -33,7 +33,7 @@ public class animacjegracza {
         }
 
     }
-    public void rysuj(Graphics g, int x, int y,int myszX,int myszY, boolean wGore,boolean  wDol,boolean wLewo,boolean wPrawo) {
+    public void rysuj(Graphics g, int x, int y,int myszX ,int myszY, boolean wGore,boolean  wDol,boolean wLewo,boolean wPrawo) {
         if(kierunekwzroku(x,y,myszX,myszY).equals(  "gora")){
             if(wGore || wDol || wLewo || wPrawo){
                 if((licznikKlatek/15)%2 == 0){
