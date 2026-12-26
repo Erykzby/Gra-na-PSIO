@@ -25,6 +25,10 @@ public class SilnikRuchuIstot implements PodSilnikFizyczny {
         for (Przeciwnik przeciwnik : this.przeciwnicy) {
            int[] blokada = this.updateIstota(przeciwnik);
            if (blokada[0] != 0 || blokada[1] != 0 )przeciwnik.Generujtrasezwykluczeniem(blokada[0], blokada[1]);
+           int[] czywstrefie1 =  przeciwnik.getAI().czywstrefie(przeciwnik.getX(), przeciwnik.getY(), gracz.getX(), gracz.getY(), 1);
+            if ((czywstrefie1[0] != 0 || czywstrefie1[1] != 0) && !przeciwnik.getCzyKorekta()) {
+                przeciwnik.Generujtrasezwykluczeniem(blokada[0], blokada[1]);
+            }
         }
     }
 

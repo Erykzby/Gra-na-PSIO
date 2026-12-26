@@ -23,7 +23,7 @@ public class Ekran extends JPanel {
         this.mapa = new Mapa();
 
         this.setBackground(Color.BLACK);
-        this.setPreferredSize(new Dimension(Settings.Mapa.SZEROKOSC, Settings.Mapa.WYSOKOSC));
+        this.setPreferredSize(new Dimension(1200, 800));
         this.setLayout(new BorderLayout());
         this.setFocusable(true);
 

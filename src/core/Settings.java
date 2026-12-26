@@ -6,8 +6,8 @@ public final class Settings {
     } // zablokowanie możliwości tworzenia instancji klasy
 
     public static final class Mapa {
-        public static final int SZEROKOSC = 1200;
-        public static final int WYSOKOSC = 800;
+        public static final int SZEROKOSC = 1600;
+        public static final int WYSOKOSC = 1200;
     }
 
     public static final class Gracz {
@@ -24,6 +24,12 @@ public final class Settings {
     }
 
     public static final class Gunner {
+        public static final int MAX_HP = 10;
+        public static final int ROZMIAR = 40;
+        public static final int PREDKOSC = 3;
+        public static final double MNOZNIKTRUDNOSCI = 1.2;
+    }
+    public static final class Snajper {
         public static final int MAX_HP = 10;
         public static final int ROZMIAR = 40;
         public static final int PREDKOSC = 3;

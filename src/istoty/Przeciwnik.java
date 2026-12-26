@@ -2,13 +2,14 @@ package istoty;
 
 import core.fizyka.Ruch;
 import istoty.AI.AIGunnera;
+import istoty.AI.AIPrzeciwnika;
 import obiekty.bronie.Bron;
 import core.grafika.animacje.Animacje;
 import java.awt.*;
 
 
 public class Przeciwnik extends Istota {
-    private final AIGunnera AI;
+    private final AIPrzeciwnika AI;
     private Animacje animacje;
     private int licznikdokoncakroku = 0;
     private int licznikdokoncadrogi = 0;
@@ -17,14 +18,15 @@ public class Przeciwnik extends Istota {
     private int ruchy;
     private int graczx;
     private int graczy;
+    private boolean czyKorekta = false;
 
 
-    public Przeciwnik(int x, int y, int szerokosc, int wysokosc,int predkosc, int HP, Bron bron, AIGunnera ai,Animacje animacje ) {
+    public Przeciwnik(int x, int y, int szerokosc, int wysokosc,int predkosc, int HP, Bron bron, AIPrzeciwnika ai,Animacje animacje ) {
         super(x, y, szerokosc, wysokosc, predkosc, HP, bron);
 
         this.AI = ai;
         this.animacje = animacje;
-        ai.generujtrase();
+        AI.generujtrase(x, y, graczx, graczy);
     }
 
     public void setBron(Bron nowaBron) {
@@ -41,24 +43,27 @@ public class Przeciwnik extends Istota {
 
         licznikdokoncakroku++;
         licznikdokoncadrogi++;
+        if(licznikdokoncadrogi%60 == 0) czyKorekta = false;
         if (licznikdokoncakroku == AI.listakrokow.get(nrkroku).get(0)) {
             nrkroku++;
             licznikdokoncakroku = 0;
         }
         if (licznikdokoncadrogi == AI.getDlugoscwykonywaniadrogi()) {
-            AI.generujtrase();
+            AI.generujtrase(x, y, graczx, graczy);
             licznikdokoncadrogi = 0;
             nrkroku = 0;
+
         }
         ruchx = r.deltaX;
         ruchy = r.deltaY;
         return r;
     }
     public  void Generujtrasezwykluczeniem(int kierunekx, int kieruneky){
-        AI.generujtrasezwykluczeniem(kierunekx, kieruneky);
+        AI.generujtrasezwykluczeniem(kierunekx, kieruneky,x, y, graczx, graczy);
         licznikdokoncakroku = 0;
         licznikdokoncadrogi = 0;
         nrkroku = 0;
+        czyKorekta = true;
     }
 
     @Override
@@ -70,4 +75,7 @@ public class Przeciwnik extends Istota {
         this.graczx = x;
         this.graczy = y;
     }
+    public boolean getCzyKorekta(){return czyKorekta;}
+    public AIPrzeciwnika getAI(){return AI;};
+
 }

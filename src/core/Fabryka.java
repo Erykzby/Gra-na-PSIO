@@ -9,6 +9,7 @@ import core.grafika.animacje.AnimacjeSnajpera;
 import istoty.AI.AIGunnera;
 import core.grafika.animacje.Animacje;
 import core.grafika.animacje.animacjegracza;
+import istoty.AI.AISnajpera;
 import istoty.Gracz;
 import istoty.Przeciwnik;
 import obiekty.bronie.Pistolet;
@@ -62,12 +63,12 @@ public class Fabryka {
         return new Przeciwnik(
                 400 + random.nextInt(1, 5) * 50,
                 200 + random.nextInt(1, 5) * 50,
-                Settings.Gunner.ROZMIAR,
-                Settings.Gunner.ROZMIAR,
-                Settings.Gunner.PREDKOSC,
+                Settings.Snajper.ROZMIAR,
+                Settings.Snajper.ROZMIAR,
+                Settings.Snajper.PREDKOSC,
                 (int) (15 * mnoznik),
                 new Snajperka(),
-                new AIGunnera(),
+                new AISnajpera(),
                 new AnimacjeSnajpera());
     }
 

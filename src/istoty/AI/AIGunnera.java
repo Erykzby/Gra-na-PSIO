@@ -3,18 +3,17 @@ package istoty.AI;
 import java.util.ArrayList;
 import java.util.Random;
 
-public class AIGunnera {
+public class AIGunnera extends AIPrzeciwnika{
     public static Random random = new Random();
     //AI działa na zasadzie generowania losowej listy poleceń ruchu (ścieżki) dla przeciwnika przez nastepne 5 sekund
     private static final int dlugoscwykonywaniadrogi = 300;
     private static final int mnoznikwykonywaniaczynnosci = 30;
-    public ArrayList<ArrayList<Integer>> listakrokow;
 
     public AIGunnera() {
-        listakrokow = new ArrayList<ArrayList<Integer>>();
+        super();
     }
-
-    public void generujtrase() {
+    @Override
+    public void generujtrase(int przeciwnikx,int  przeciwniky, int graczx, int graczy) {
         listakrokow.clear();
         int limitlosowania = 0;
         int maxliczbakrokow = dlugoscwykonywaniadrogi/mnoznikwykonywaniaczynnosci;
@@ -30,9 +29,11 @@ public class AIGunnera {
             krok.add(random.nextInt(-1, 2));
             listakrokow.add(krok);
         }
+        super.listakrokow = listakrokow;
 
     }
-    public void generujtrasezwykluczeniem(int kierunekx, int kieruneky){
+    @Override
+    public void generujtrasezwykluczeniem(int kierunekx, int kieruneky,int przeciwnikx,int  przeciwniky, int graczx, int graczy){
         listakrokow.clear();
         int limitlosowania = 0;
         int maxliczbakrokow = dlugoscwykonywaniadrogi/mnoznikwykonywaniaczynnosci;
@@ -54,7 +55,12 @@ public class AIGunnera {
             else {krok.add(random.nextInt(-1, 2));}
             listakrokow.add(krok);
         }
-
+        super.listakrokow = listakrokow;
+    }
+    @Override
+    public int[] czywstrefie(int przeciwnikx, int przeciwniky, int graczx, int graczy, int ktorastrefa){
+        int[] korekta = {0,0};
+        return korekta;
     }
 
 
