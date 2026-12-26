@@ -23,7 +23,8 @@ public class SilnikRuchuIstot implements PodSilnikFizyczny {
 
     private void updatePrzeciwnicy() {
         for (Przeciwnik przeciwnik : this.przeciwnicy) {
-            this.updateIstota(przeciwnik);
+           int[] blokada = this.updateIstota(przeciwnik);
+           if (blokada[0] != 0 || blokada[1] != 0 )przeciwnik.Generujtrasezwykluczeniem(blokada[0], blokada[1]);
         }
     }
 
@@ -31,21 +32,34 @@ public class SilnikRuchuIstot implements PodSilnikFizyczny {
         this.updateIstota(gracz);
     }
 
-    private void updateIstota(Istota istota) {
+    private int[] updateIstota(Istota istota) {
         Ruch ruchIstoty = istota.pobierzNastepnyRuch();
-        this.wprowadzKorektyWRuchuIstoty(ruchIstoty, istota);
+        int[] blokada = this.wprowadzKorektyWRuchuIstoty(ruchIstoty, istota);
         istota.update(ruchIstoty);
+        return blokada;
     }
 
-    private void wprowadzKorektyWRuchuIstoty(Ruch ruch, Istota istota) {
-        KorektorRuchu.skorygujRuchWzgledemMapy(ruch, istota);
+    private int[] wprowadzKorektyWRuchuIstoty(Ruch ruch, Istota istota) {
+        int[] blokada = {0,0};
+        blokada = KorektorRuchu.skorygujRuchWzgledemMapy(ruch, istota);
 
         // sprawdzenie czy ruch nie spowoduje kolizji z inną istotą
         for (Przeciwnik przeciwnik : przeciwnicy) {
-            KorektorRuchu.skorygujRuchWzgledemIstoty(ruch, istota, przeciwnik);
+            int korekta[]  =KorektorRuchu.skorygujRuchWzgledemIstoty(ruch, istota, przeciwnik);
+
+            if(korekta[0] != 0 && blokada[0] != 0 && korekta[0] != blokada[0] && blokada[0] != 2) blokada[0] = 2;
+            else if(korekta[0] != 0 && blokada[0] == 0) blokada[0] = korekta[0];
+            if(korekta[1] != 0 && blokada[1] != 0 && korekta[1] != blokada[1] && blokada[1] != 2) blokada[1] = 2;
+            else if(korekta[1] != 0 && blokada[1] == 0) blokada[1] = korekta[1];
         }
 
-        KorektorRuchu.skorygujRuchWzgledemIstoty(ruch, istota, gracz);
+         int[] korekta = KorektorRuchu.skorygujRuchWzgledemIstoty(ruch, istota, gracz);
+
+        if(korekta[0] != 0 && blokada[0] != 0 && korekta[0] != blokada[0] && blokada[0] != 2) blokada[0] = 2;
+        else if(korekta[0] != 0 && blokada[0] == 0 ) blokada[0] = korekta[0];
+        if(korekta[1] != 0 && blokada[1] != 0 && korekta[1] != blokada[1] && blokada[1] != 2) blokada[1] = 2;
+        else if(korekta[1] != 0 && blokada[1] == 0) blokada[1] = korekta[1];
+        return blokada;
     }
 
     private void usunPokonanychPrzeciwnikow() {

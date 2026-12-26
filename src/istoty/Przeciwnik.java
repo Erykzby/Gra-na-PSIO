@@ -54,6 +54,12 @@ public class Przeciwnik extends Istota {
         ruchy = r.deltaY;
         return r;
     }
+    public  void Generujtrasezwykluczeniem(int kierunekx, int kieruneky){
+        AI.generujtrasezwykluczeniem(kierunekx, kieruneky);
+        licznikdokoncakroku = 0;
+        licznikdokoncadrogi = 0;
+        nrkroku = 0;
+    }
 
     @Override
     public void rysuj(Graphics g) {
