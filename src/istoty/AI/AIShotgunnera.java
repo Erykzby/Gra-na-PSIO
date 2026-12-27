@@ -68,14 +68,22 @@ public class AIShotgunnera extends AIPrzeciwnika{
             else if(kieruneky == 2){krok.add(0);}
             else {krok.add(random.nextInt(-1, 2));}
 
-            if(korektaStrefy2[0] !=0 || korektaStrefy2[1] !=0){
-                if(kierunekx != -korektaStrefy2[0] && kierunekx != 2 && korektaStrefy2[0] != 0) krok.set(1,-korektaStrefy2[0]);
-                if(kieruneky != -korektaStrefy2[1] && kieruneky != 2 && korektaStrefy2[1] != 0) krok.set(2,-korektaStrefy2[1]);
+            if(korektaStrefy2[0] !=0 || korektaStrefy2[1] !=0) {
+                limitlosowania = 2;
+                krok.set(0, 2 *mnoznikwykonywaniaczynnosci);
+
+                if (kierunekx == -korektaStrefy2[0] && korektaStrefy2[0] != 0) krok.set(1, 0);
+                else if (kierunekx != 2 && korektaStrefy2[0] != 0) krok.set(1, -korektaStrefy2[0]);
+
+                if (kieruneky == -korektaStrefy2[1] && korektaStrefy2[1] != 0) krok.set(2, 0);
+                else if (kieruneky != 2 && korektaStrefy2[1] != 0) krok.set(2, -korektaStrefy2[1]);
+
+                korektaStrefy2[0] = 0;
+                korektaStrefy2[1] = 0;
             }
 
             listakrokow.add(krok);
         }
-        super.listakrokow = listakrokow;
     }
     @Override
     public int[] czywstrefie(int przeciwnikx, int przeciwniky, int graczx, int graczy, int ktorastrefa){
@@ -86,10 +94,10 @@ public class AIShotgunnera extends AIPrzeciwnika{
         int[] srodekP = srodekpostaci(przeciwnikx, przeciwniky, Settings.Shotgunner.ROZMIAR, Settings.Shotgunner.ROZMIAR);
         int[] korekta = {0,0};
         int[] odleglosc = {srodekP[0]- srodekG[0], srodekP[1]- srodekG[1]};
-        if(Math.abs(odleglosc[0]) > strefa && odleglosc[0] > 0) korekta[0] = 1;
-        else if(Math.abs(odleglosc[0]) > strefa && odleglosc[0] < 0) korekta[0] = -1;
-        if(Math.abs(odleglosc[1]) > strefa && odleglosc[1] > 0) korekta[1] = 1;
-        else if(Math.abs(odleglosc[1]) > strefa && odleglosc[1] < 0) korekta[1] = -1;
+        if(Math.abs(odleglosc[1]) > strefa && Math.abs(odleglosc[0]) > strefa && odleglosc[0] > 0) korekta[0] = 1;
+        else if(Math.abs(odleglosc[1]) > strefa && Math.abs(odleglosc[0]) > strefa && odleglosc[0] < 0) korekta[0] = -1;
+        if(Math.abs(odleglosc[0]) > strefa && Math.abs(odleglosc[1]) > strefa && odleglosc[1] > 0) korekta[1] = 1;
+        else if(Math.abs(odleglosc[0]) > strefa &&Math.abs(odleglosc[1]) > strefa && odleglosc[1] < 0) korekta[1] = -1;
         return korekta;
     }
 

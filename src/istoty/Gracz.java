@@ -17,7 +17,7 @@ public class Gracz extends Istota implements KeyListener, MouseListener, MouseMo
     private boolean wGore, wDol, wLewo, wPrawo;
     private int myszX, myszY, rozmiarEkranuX, rozmiarEkranuY;
     private animacjegracza animacje;
-     private double zoom = 1;
+     private double zoom = 2;
 
     public Gracz(int x, int y, Bron bron) {
         super(x, y, Settings.Gracz.ROZMIAR, Settings.Gracz.ROZMIAR, Settings.Gracz.PREDKOSC, Settings.Gracz.MAX_HP, bron);
