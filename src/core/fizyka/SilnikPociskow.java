@@ -1,5 +1,6 @@
 package core.fizyka;
 
+import java.awt.geom.Point2D;
 import java.util.List;
 
 import core.Settings;
@@ -62,7 +63,8 @@ public class SilnikPociskow implements PodSilnikFizyczny {
     }
 
     private boolean czyPozaMapa(Pocisk pocisk) {
-        return this.czyPozaMapaWOsiX(pocisk.getSrodekX()) || this.czyPozaMapaWOsiY(pocisk.getSrodekY());
+        Point2D srodek = pocisk.getSrodek();
+        return this.czyPozaMapaWOsiX(srodek.getX()) || this.czyPozaMapaWOsiY(srodek.getY());
     }
 
     private boolean czyPozaMapaWOsiX(double x) {
@@ -96,7 +98,7 @@ public class SilnikPociskow implements PodSilnikFizyczny {
     }
 
     private boolean czyKolizja(Pocisk pocisk, Istota istota) {
-        return istota.getHitbox().contains(pocisk.getSrodekX(), pocisk.getSrodekY());
+        return istota.getHitbox().contains(pocisk.getSrodek());
     }
 
     private void usunNieaktywnePociski() {
