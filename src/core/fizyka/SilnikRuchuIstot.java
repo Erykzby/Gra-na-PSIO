@@ -44,25 +44,24 @@ public class SilnikRuchuIstot implements PodSilnikFizyczny {
     }
 
     private int[] wprowadzKorektyWRuchuIstoty(Ruch ruch, Istota istota) {
-        int[] blokada = {0,0};
-        blokada = KorektorRuchu.skorygujRuchWzgledemMapy(ruch, istota);
+        int[] blokada = KorektorRuchu.skorygujRuchWzgledemMapy(ruch, istota);
 
         // sprawdzenie czy ruch nie spowoduje kolizji z inną istotą
         for (Przeciwnik przeciwnik : przeciwnicy) {
-            int korekta[]  =KorektorRuchu.skorygujRuchWzgledemIstoty(ruch, istota, przeciwnik);
-
-            if(korekta[0] != 0 && blokada[0] != 0 && korekta[0] != blokada[0] && blokada[0] != 2) blokada[0] = 2;
-            else if(korekta[0] != 0 && blokada[0] == 0) blokada[0] = korekta[0];
-            if(korekta[1] != 0 && blokada[1] != 0 && korekta[1] != blokada[1] && blokada[1] != 2) blokada[1] = 2;
-            else if(korekta[1] != 0 && blokada[1] == 0) blokada[1] = korekta[1];
+            blokada = polaczBlokade(blokada, KorektorRuchu.skorygujRuchWzgledemIstoty(ruch, istota, przeciwnik));
         }
+        blokada = polaczBlokade(blokada, KorektorRuchu.skorygujRuchWzgledemIstoty(ruch, istota, gracz));
 
-         int[] korekta = KorektorRuchu.skorygujRuchWzgledemIstoty(ruch, istota, gracz);
+        return blokada;
+    }
 
-        if(korekta[0] != 0 && blokada[0] != 0 && korekta[0] != blokada[0] && blokada[0] != 2) blokada[0] = 2;
-        else if(korekta[0] != 0 && blokada[0] == 0 ) blokada[0] = korekta[0];
-        if(korekta[1] != 0 && blokada[1] != 0 && korekta[1] != blokada[1] && blokada[1] != 2) blokada[1] = 2;
-        else if(korekta[1] != 0 && blokada[1] == 0) blokada[1] = korekta[1];
+    private int[] polaczBlokade(int[] blokada, int[] korekta) {
+        for (int i = 0; i < 2; i++) {
+            if (korekta[i] != 0) {
+                if (blokada[i] == 0) blokada[i] = korekta[i];
+                else if (blokada[i] != korekta[i]) blokada[i] = 2;
+            }
+        }
         return blokada;
     }
 
