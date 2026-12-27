@@ -1,7 +1,6 @@
 package istoty;
 
 import core.fizyka.Ruch;
-import istoty.AI.AIGunnera;
 import istoty.AI.AIPrzeciwnika;
 import obiekty.bronie.Bron;
 import core.grafika.animacje.Animacje;
@@ -36,6 +35,7 @@ public class Przeciwnik extends Istota {
 
     @Override
     public Ruch pobierzNastepnyRuch() {
+        int predkosc = this.statystyki.getPredkosc();
         Ruch r = new Ruch(
                 AI.listakrokow.get(nrkroku).get(1) * predkosc, // zmiana po x dla kroku od AI
                 AI.listakrokow.get(nrkroku).get(2) * predkosc // zmiana po y dla kroku od AI

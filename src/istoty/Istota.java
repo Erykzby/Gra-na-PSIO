@@ -14,11 +14,10 @@ public abstract class Istota implements Serializable {
     protected int y;
     protected int szerokosc;
     protected int wysokosc;
-    protected int HP;
-    protected int predkosc;
     protected Rectangle hitbox;
 
     protected Bron bron;
+    public final Statystyki statystyki;
     protected Queue<Pocisk> pociskiDoWystrzelenia = new ArrayDeque<>();
     protected int licznikKlatekDoStrzalu = 0;
 
@@ -27,8 +26,7 @@ public abstract class Istota implements Serializable {
         this.y = y;
         this.szerokosc = szerokosc;
         this.wysokosc = wysokosc;
-        this.predkosc = predkosc;
-        this.HP = HP;
+        this.statystyki = new Statystyki(predkosc, HP);
         this.bron = bron;
         this.hitbox = new Rectangle(this.x, this.y, szerokosc, wysokosc);
     }
@@ -69,20 +67,12 @@ public abstract class Istota implements Serializable {
         return this.y + this.wysokosc / 2;
     }
 
-    public int getPredkosc() {
-        return this.predkosc;
-    }
-
-    public int GetHP() {
-        return HP;
-    }
-
     public void zadajObrazenia(int obrazenia) {
-        this.HP -= obrazenia;
+        this.statystyki.zmienHP(-obrazenia);
     }
 
     public boolean czyZyje() {
-        return this.HP > 0;
+        return this.statystyki.getHP() > 0;
     }
 
     public Bron getBron() {
@@ -106,9 +96,5 @@ public abstract class Istota implements Serializable {
 
         this.licznikKlatekDoStrzalu = 0;
         this.pociskiDoWystrzelenia.add(this.bron.strzelaj(this, celX, celY));
-    }
-
-    public void setPredkosc(int predkosc) {
-        this.predkosc = predkosc;
     }
 }

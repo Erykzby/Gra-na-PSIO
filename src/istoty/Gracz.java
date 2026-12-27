@@ -5,13 +5,9 @@ import core.grafika.animacje.animacjegracza;
 
 import java.awt.*;
 import java.awt.event.*;
-import java.awt.image.BufferedImage;
-import java.io.IOException;
 
 import core.Settings;
 import core.fizyka.Ruch;
-
-import javax.imageio.ImageIO;
 
 public class Gracz extends Istota implements KeyListener, MouseListener, MouseMotionListener, MouseWheelListener {
     private boolean wGore, wDol, wLewo, wPrawo;
@@ -28,19 +24,20 @@ public class Gracz extends Istota implements KeyListener, MouseListener, MouseMo
     @Override
     public Ruch pobierzNastepnyRuch() {
         Ruch r = new Ruch(0, 0);
+        int predkosc = this.statystyki.getPredkosc();
 
         // na podstawie wciśniętych klawiszy policz zmianę położenia dla każdej współrzędnej
         if (wGore) {
-            r.deltaY -= this.predkosc;
+            r.deltaY -= predkosc;
         }
         if (wDol) {
-            r.deltaY += this.predkosc;
+            r.deltaY += predkosc;
         }
         if (wPrawo) {
-            r.deltaX += this.predkosc;
+            r.deltaX += predkosc;
         }
         if (wLewo) {
-            r.deltaX -= this.predkosc;
+            r.deltaX -= predkosc;
         }
 
         return r;

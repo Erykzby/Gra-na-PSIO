@@ -43,7 +43,7 @@ public class Ekran extends JPanel {
         silnikGraficzny.dodajPanel("statystyka", panelStatystyki);
         silnikGraficzny.zmienPanel("menu");
 
-        UI = new UIGracza(mapa.getGracz().GetHP());
+        UI = new UIGracza(mapa.getGracz().statystyki.getHP());
         this.add(UI, BorderLayout.CENTER);
         UI.setVisible(false);
         Dziala = true;
@@ -74,7 +74,7 @@ public class Ekran extends JPanel {
             return;
         }
 
-        UI.aktualizuj(mapa.getGracz().GetHP());
+        UI.aktualizuj(mapa.getGracz().statystyki.getHP());
 
         if (mapa.czyPrzegrana()) {
             Dziala = false;
