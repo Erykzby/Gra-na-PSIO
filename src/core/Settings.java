@@ -53,6 +53,11 @@ public final class Settings {
         public static final int obrazeniaSnajperki = 20;
     }
 
+    public static final class Przedmiot {
+        public static final int ROZMIAR_WALUTY = 20;
+        public static final int ROZMIAR_PRZEDMIOTU = 50;
+    }
+
     public static final class Przeszkody{
         public static final class StogSiana{
             public static final int szerokosc = 50;

@@ -1,0 +1,17 @@
+package obiekty.przedmioty;
+
+import java.util.ArrayList;
+import java.util.List;
+
+public class Ekwipunek {
+    private int iloscWaluty = 0;
+    private final List<Przedmiot> przedmioty = new ArrayList<>();
+
+    public void dodajPrzedmiot(Przedmiot przedmiot) {
+        this.przedmioty.add(przedmiot);
+    }
+
+    public void uzyjPrzedmiotu() {
+        
+    }
+}
