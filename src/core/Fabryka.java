@@ -4,16 +4,15 @@ import java.util.Random;
 import java.util.ArrayList;
 import java.util.List;
 
-import core.grafika.animacje.AnimacjeGunnera;
-import core.grafika.animacje.AnimacjeSnajpera;
+import core.grafika.animacje.*;
 import istoty.AI.AIGunnera;
-import core.grafika.animacje.Animacje;
-import core.grafika.animacje.animacjegracza;
+import istoty.AI.AIShotgunnera;
 import istoty.AI.AISnajpera;
 import istoty.Gracz;
 import istoty.Przeciwnik;
 import obiekty.bronie.Pistolet;
 import obiekty.bronie.Snajperka;
+import obiekty.bronie.bronGracza;
 import obiekty.przeszkody.Bloto;
 import obiekty.przeszkody.Ciernie;
 import obiekty.przeszkody.Przeszkoda;
@@ -25,7 +24,7 @@ public class Fabryka {
     private static double mnoznik = 1; // po każdum poziomie mnożymy to na stałą w Settings, żeby przeciwnycy byli silniejsi
 
     public static Gracz stworzGracza() {
-        return new Gracz(200, 200, new Pistolet());
+        return new Gracz(200, 200, new bronGracza());
     }
 
     public static List<Przeciwnik> stworzStrzelcow(int ilosc) {
@@ -41,6 +40,14 @@ public class Fabryka {
         List<Przeciwnik> przeciwnicy = new ArrayList<Przeciwnik>();
         for (int i = 0; i < ilosc; i++) {
             przeciwnicy.add(stworzSnajpera());
+        }
+
+        return przeciwnicy;
+    }
+    public static List<Przeciwnik> stworzShotgunnerow(int ilosc) {
+        List<Przeciwnik> przeciwnicy = new ArrayList<Przeciwnik>();
+        for (int i = 0; i < ilosc; i++) {
+            przeciwnicy.add(stworzShotgunnera());
         }
 
         return przeciwnicy;
@@ -70,6 +77,18 @@ public class Fabryka {
                 new Snajperka(),
                 new AISnajpera(),
                 new AnimacjeSnajpera());
+    }
+    public static Przeciwnik stworzShotgunnera() {
+        return new Przeciwnik(
+                400 + random.nextInt(1, 5) * 50,
+                200 + random.nextInt(1, 5) * 50,
+                Settings.Shotgunner.ROZMIAR,
+                Settings.Shotgunner.ROZMIAR,
+                Settings.Shotgunner.PREDKOSC,
+                (int) (15 * mnoznik),
+                new Pistolet(),
+                new AIShotgunnera(),
+                new AnimacjeShotgunnera());
     }
 
     public static Przeszkoda stworzStogSiana(){

@@ -21,6 +21,7 @@ public class Mapa {
         this.gracz = Fabryka.stworzGracza();
         this.przeciwnicy.addAll(Fabryka.stworzSnajperow(1));
         this.przeciwnicy.addAll(Fabryka.stworzStrzelcow(1));
+        this.przeciwnicy.addAll(Fabryka.stworzShotgunnerow(1));
         this.przeszkody.add(Fabryka.stworzBloto());
         this.przeszkody.add(Fabryka.stworzCiernie());
 

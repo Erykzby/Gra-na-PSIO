@@ -35,6 +35,12 @@ public final class Settings {
         public static final int PREDKOSC = 3;
         public static final double MNOZNIKTRUDNOSCI = 1.2;
     }
+    public static final class Shotgunner {
+        public static final int MAX_HP = 10;
+        public static final int ROZMIAR = 40;
+        public static final int PREDKOSC = 3;
+        public static final double MNOZNIKTRUDNOSCI = 1.2;
+    }
 
     public static final class PrzyciskWMenu {
         public static final int szerPrzycisku = 200;
