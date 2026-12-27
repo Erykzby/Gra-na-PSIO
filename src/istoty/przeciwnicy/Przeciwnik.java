@@ -1,15 +1,17 @@
-package istoty;
+package istoty.przeciwnicy;
 
 import core.fizyka.Ruch;
+import istoty.Istota;
 import istoty.AI.AIPrzeciwnika;
+import istoty.statystyki.Statystyki;
 import obiekty.bronie.Bron;
 import core.grafika.animacje.Animacje;
 import java.awt.*;
 
 
-public class Przeciwnik extends Istota {
+public abstract class Przeciwnik extends Istota {
     private final AIPrzeciwnika AI;
-    private Animacje animacje;
+    private final Animacje animacje;
     private int licznikdokoncakroku = 0;
     private int licznikdokoncadrogi = 0;
     private int nrkroku = 0;
@@ -20,8 +22,8 @@ public class Przeciwnik extends Istota {
     private boolean czyKorekta = false;
 
 
-    public Przeciwnik(int x, int y, int szerokosc, int wysokosc,int predkosc, int HP, Bron bron, AIPrzeciwnika ai,Animacje animacje ) {
-        super(x, y, szerokosc, wysokosc, predkosc, HP, bron);
+    public Przeciwnik(int x, int y, int szerokosc, int wysokosc, Statystyki statystyki, Bron bron, AIPrzeciwnika ai, Animacje animacje) {
+        super(x, y, szerokosc, wysokosc, statystyki, bron);
 
         this.AI = ai;
         this.animacje = animacje;

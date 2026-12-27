@@ -5,7 +5,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 import istoty.Gracz;
-import istoty.Przeciwnik;
+import istoty.przeciwnicy.Przeciwnik;
 import obiekty.bronie.Pocisk;
 import obiekty.przeszkody.Przeszkoda;
 

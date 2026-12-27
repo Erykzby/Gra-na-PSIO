@@ -5,7 +5,7 @@ import java.util.List;
 import core.Settings;
 import istoty.Gracz;
 import istoty.Istota;
-import istoty.Przeciwnik;
+import istoty.przeciwnicy.Przeciwnik;
 import obiekty.bronie.Pocisk;
 
 public class SilnikPociskow implements PodSilnikFizyczny {

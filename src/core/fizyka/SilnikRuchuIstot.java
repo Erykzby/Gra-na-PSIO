@@ -4,7 +4,7 @@ import java.util.List;
 
 import istoty.Gracz;
 import istoty.Istota;
-import istoty.Przeciwnik;
+import istoty.przeciwnicy.Przeciwnik;
 
 public class SilnikRuchuIstot implements PodSilnikFizyczny {
     private final Gracz gracz;

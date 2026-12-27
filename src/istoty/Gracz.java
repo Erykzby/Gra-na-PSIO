@@ -2,6 +2,7 @@ package istoty;
 
 import obiekty.bronie.Bron;
 import core.grafika.animacje.animacjegracza;
+import istoty.statystyki.StatystykiBazowe;
 
 import java.awt.*;
 import java.awt.event.*;
@@ -16,7 +17,7 @@ public class Gracz extends Istota implements KeyListener, MouseListener, MouseMo
      private double zoom = 2;
 
     public Gracz(int x, int y, Bron bron) {
-        super(x, y, Settings.Gracz.ROZMIAR, Settings.Gracz.ROZMIAR, Settings.Gracz.PREDKOSC, Settings.Gracz.MAX_HP, bron);
+        super(x, y, Settings.Gracz.ROZMIAR, Settings.Gracz.ROZMIAR, StatystykiBazowe.statystykiGracza(), bron);
         animacje = new animacjegracza();
     }
 

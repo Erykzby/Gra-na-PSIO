@@ -4,14 +4,8 @@ import java.util.Random;
 import java.util.ArrayList;
 import java.util.List;
 
-import core.grafika.animacje.*;
-import istoty.AI.AIGunnera;
-import istoty.AI.AIShotgunnera;
-import istoty.AI.AISnajpera;
 import istoty.Gracz;
-import istoty.Przeciwnik;
-import obiekty.bronie.Pistolet;
-import obiekty.bronie.Snajperka;
+import istoty.przeciwnicy.*;
 import obiekty.bronie.bronGracza;
 import obiekty.przeszkody.Bloto;
 import obiekty.przeszkody.Ciernie;
@@ -53,42 +47,30 @@ public class Fabryka {
         return przeciwnicy;
     }
 
-    public static Przeciwnik stworzStrzelca() {
-        return new Przeciwnik(
+    public static Gunner stworzStrzelca() {
+        Gunner gunner = new Gunner(
                 400 + random.nextInt(1, 5) * 50,
-                200 + random.nextInt(1, 5) * 50,
-                Settings.Gunner.ROZMIAR,
-                Settings.Gunner.ROZMIAR,
-                Settings.Gunner.PREDKOSC,
-                (int) (10 * mnoznik),
-                new Pistolet(),
-                new AIGunnera(),
-                new AnimacjeGunnera());
+                200 + random.nextInt(1, 5) * 50);
+        gunner.statystyki.mnoznikNaWszystko(mnoznik);
+
+        return gunner;
     }
 
-    public static Przeciwnik stworzSnajpera() {
-        return new Przeciwnik(
+    public static Snajper stworzSnajpera() {
+        Snajper snajper = new Snajper(
                 400 + random.nextInt(1, 5) * 50,
-                200 + random.nextInt(1, 5) * 50,
-                Settings.Snajper.ROZMIAR,
-                Settings.Snajper.ROZMIAR,
-                Settings.Snajper.PREDKOSC,
-                (int) (15 * mnoznik),
-                new Snajperka(),
-                new AISnajpera(),
-                new AnimacjeSnajpera());
+                200 + random.nextInt(1, 5) * 50);
+
+        snajper.statystyki.mnoznikNaWszystko(mnoznik);
+        return snajper;
     }
-    public static Przeciwnik stworzShotgunnera() {
-        return new Przeciwnik(
+    public static Shotgunner stworzShotgunnera() {
+        Shotgunner shotgunner = new Shotgunner(
                 400 + random.nextInt(1, 5) * 50,
-                200 + random.nextInt(1, 5) * 50,
-                Settings.Shotgunner.ROZMIAR,
-                Settings.Shotgunner.ROZMIAR,
-                Settings.Shotgunner.PREDKOSC,
-                (int) (15 * mnoznik),
-                new Pistolet(),
-                new AIShotgunnera(),
-                new AnimacjeShotgunnera());
+                200 + random.nextInt(1, 5) * 50);
+
+        shotgunner.statystyki.mnoznikNaWszystko(mnoznik);
+        return shotgunner;
     }
 
     public static Przeszkoda stworzStogSiana(){

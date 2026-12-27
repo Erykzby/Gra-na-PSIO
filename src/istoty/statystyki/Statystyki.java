@@ -1,4 +1,4 @@
-package istoty;
+package istoty.statystyki;
 
 public class Statystyki {
     private int predkosc, HP;

@@ -2,7 +2,7 @@ package core.grafika.panele;
 
 import core.Settings;
 import istoty.Gracz;
-import istoty.Przeciwnik;
+import istoty.przeciwnicy.Przeciwnik;
 import obiekty.bronie.Pocisk;
 import obiekty.przeszkody.Przeszkoda;
 

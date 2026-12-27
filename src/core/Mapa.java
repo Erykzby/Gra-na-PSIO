@@ -1,6 +1,7 @@
 package core;
 
 import istoty.*;
+import istoty.przeciwnicy.Przeciwnik;
 import obiekty.bronie.Pocisk;
 
 import java.util.ArrayList;
