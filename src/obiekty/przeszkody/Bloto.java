@@ -29,5 +29,4 @@ public class Bloto extends Pulapka {
     public void zdejmijEfekt(Gracz gracz){
        gracz.getEfekty().usunEfekt(spowolnienie);
     }
-
 }

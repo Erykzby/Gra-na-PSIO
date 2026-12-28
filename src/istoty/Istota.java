@@ -5,6 +5,7 @@ import core.fizyka.Ruch;
 import obiekty.bronie.Pocisk;
 import obiekty.bronie.Bron;
 import istoty.statystyki.Statystyki;
+import istoty.statystyki.StatystykiBazowe;
 import Efekty.EfektyObserwator;
 import Efekty.Efekt;
 
@@ -77,7 +78,7 @@ public abstract class Istota implements Serializable, EfektyObserwator {
     }
 
     public void zadajObrazenia(int obrazenia) {
-        this.statystyki.zmienHP(-obrazenia);
+        this.statystyki.zwiekszHP(-obrazenia);
     }
 
     public boolean czyZyje() {
@@ -99,10 +100,15 @@ public abstract class Istota implements Serializable, EfektyObserwator {
     public Efekty getEfekty() { return efekty; }
 
     public void zmienionoEfekt(Efekty efekty) {
-        this.statystyki.resetujPredkosc();
+        this.zresetujPredkoscDoDomyslnej();
         for(Efekt efekt : efekty.getAktywneEfekty()){
             efekt.zastosujEfekt(this);
         }
+    }
+
+    private void zresetujPredkoscDoDomyslnej() {
+        int predkoscDomyslna = StatystykiBazowe.statystykiIstoty(this).getPredkosc();
+        this.statystyki.zwiekszPredkosc(predkoscDomyslna - this.statystyki.getPredkosc());
     }
 
     // Jeśli można wystrzelic pocisk to dodajemy go do kolejki

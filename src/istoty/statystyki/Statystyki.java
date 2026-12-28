@@ -1,47 +1,54 @@
 package istoty.statystyki;
 
+import java.util.EnumMap;
+
 public class Statystyki {
-    private int predkosc, HP;
-    private int predkoscDo;
+    private final EnumMap<TypStatystyk, PoleStatystyk<Integer>> pola = new EnumMap<>(TypStatystyk.class);
 
     public Statystyki(int predkosc, int HP) {
-        this.predkosc = predkosc;
-        this.predkoscDo = this.predkosc;
-        this.HP = HP;
+        this.pola.put(TypStatystyk.PREDKOSC, new PoleStatystyk<Integer>(predkosc));
+        this.pola.put(TypStatystyk.HP, new PoleStatystyk<Integer>(HP));
     }
 
-    // HP
+    public int getWartoscStatystyki(TypStatystyk statystyka) {
+        return this.pola.get(statystyka).getWartosc();
+    }
+
+    public void zwiekszWartoscStatystyki(TypStatystyk statystyka, int zmiana) {
+        PoleStatystyk<Integer> pole = this.pola.get(statystyka);
+        int obecnaWartosc = pole.getWartosc();
+        this.pola.get(statystyka).setWartosc(obecnaWartosc + zmiana);
+    }
+
     public int getHP() {
-        return this.HP;
+        return getWartoscStatystyki(TypStatystyk.HP);
     }
 
-    public void zmienHP(int zmiana) {
-        this.HP += zmiana;
-    }
-
-    public void mnoznikNaHP(double mnoznik) {
-        this.HP *= mnoznik;
-    }
-
-    // Predkosc
     public int getPredkosc() {
-        return this.predkosc;
+        return getWartoscStatystyki(TypStatystyk.PREDKOSC);
     }
 
-    public void zmienPredkosc(int zmiana) {
-        this.predkosc += zmiana;
+    public void zwiekszHP(int zmiana) {
+        zwiekszWartoscStatystyki(TypStatystyk.HP, zmiana);
     }
 
+    public void zwiekszPredkosc(int zmiana) {
+        zwiekszWartoscStatystyki(TypStatystyk.PREDKOSC, zmiana);
+    }
+    
     public void mnoznikNaPredkosc(double mnoznik) {
-        this.predkosc *= mnoznik;
+        this.mnoznikNaStatystyke(TypStatystyk.PREDKOSC, mnoznik);
     }
 
-    public void resetujPredkosc() {
-        this.predkosc = this.predkoscDo;
+    public void mnoznikNaStatystyke(TypStatystyk statystyka, double mnoznik) {
+        PoleStatystyk<Integer> pole = this.pola.get(statystyka);
+        int obecnaWartosc = pole.getWartosc();
+        this.pola.get(statystyka).setWartosc((int) (obecnaWartosc * mnoznik));
     }
 
     public void mnoznikNaWszystko(double mnoznik) {
-        this.mnoznikNaHP(mnoznik);
-        this.mnoznikNaPredkosc(mnoznik);
+        for (TypStatystyk t : this.pola.keySet()) {
+            this.mnoznikNaStatystyke(t, mnoznik);
+        }
     }
 }
