@@ -20,13 +20,14 @@ public abstract class Przeciwnik extends Istota {
     private int graczx;
     private int graczy;
     private boolean czyKorekta = false;
+    public final int nagrodaZaPokonanie;
 
-
-    public Przeciwnik(int x, int y, int szerokosc, int wysokosc, Statystyki statystyki, Bron bron, AIPrzeciwnika ai, Animacje animacje) {
+    public Przeciwnik(int x, int y, int szerokosc, int wysokosc, Statystyki statystyki, Bron bron, AIPrzeciwnika ai, Animacje animacje, int nagrodaZaPokonanie) {
         super(x, y, szerokosc, wysokosc, statystyki, bron);
 
         this.AI = ai;
         this.animacje = animacje;
+        this.nagrodaZaPokonanie = nagrodaZaPokonanie;
         AI.generujtrase(x, y, graczx, graczy);
     }
 

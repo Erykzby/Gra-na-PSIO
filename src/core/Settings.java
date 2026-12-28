@@ -28,18 +28,21 @@ public final class Settings {
         public static final int ROZMIAR = 40;
         public static final int PREDKOSC = 3;
         public static final double MNOZNIKTRUDNOSCI = 1.2;
+        public static final int ILOSC_WALUTY_ZA_POKONANIE = 5;
     }
     public static final class Snajper {
         public static final int MAX_HP = 10;
         public static final int ROZMIAR = 40;
         public static final int PREDKOSC = 3;
         public static final double MNOZNIKTRUDNOSCI = 1.2;
+        public static final int ILOSC_WALUTY_ZA_POKONANIE = 10;
     }
     public static final class Shotgunner {
         public static final int MAX_HP = 10;
         public static final int ROZMIAR = 40;
         public static final int PREDKOSC = 3;
         public static final double MNOZNIKTRUDNOSCI = 1.2;
+        public static final int ILOSC_WALUTY_ZA_POKONANIE = 10;
     }
 
     public static final class PrzyciskWMenu {
@@ -54,8 +57,7 @@ public final class Settings {
     }
 
     public static final class Przedmiot {
-        public static final int ROZMIAR_WALUTY = 20;
-        public static final int ROZMIAR_PRZEDMIOTU = 50;
+        public static final int ROZMIAR = 50;
     }
 
     public static final class Przeszkody{

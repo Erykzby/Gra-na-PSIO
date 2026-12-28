@@ -16,7 +16,8 @@ public class Shotgunner extends Przeciwnik {
             StatystykiBazowe.statystykiShotgunnera(),
             new Pistolet(), // TODO: do podmiany na shotguna po jego implementacji
             new AIShotgunnera(),
-            new AnimacjeShotgunnera()
+            new AnimacjeShotgunnera(),
+            Settings.Shotgunner.ILOSC_WALUTY_ZA_POKONANIE
         );
     }
 }

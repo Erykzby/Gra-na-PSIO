@@ -16,7 +16,8 @@ public class Snajper extends Przeciwnik {
             StatystykiBazowe.statystykiSnajpera(),
             new Snajperka(),
             new AISnajpera(),
-            new AnimacjeSnajpera()
+            new AnimacjeSnajpera(),
+            Settings.Snajper.ILOSC_WALUTY_ZA_POKONANIE
         );
     }
 }

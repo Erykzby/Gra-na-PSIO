@@ -66,6 +66,17 @@ public class SilnikRuchuIstot implements PodSilnikFizyczny {
     }
 
     private void usunPokonanychPrzeciwnikow() {
+        this.dodajGraczowiWaluteZaPokonanychPrzeciwnikow();
         this.przeciwnicy.removeIf(przeciwnik -> !przeciwnik.czyZyje());
+    }
+    
+    private void dodajGraczowiWaluteZaPokonanychPrzeciwnikow() {
+        int iloscWalutyDoDodania = this.przeciwnicy.stream()
+                .filter(p -> !p.czyZyje())
+                .mapToInt(p -> p.nagrodaZaPokonanie)
+                .sum();
+
+        if (iloscWalutyDoDodania > 0)
+            this.gracz.dodajWalute(iloscWalutyDoDodania);
     }
 }

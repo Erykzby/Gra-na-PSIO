@@ -7,6 +7,10 @@ public class Ekwipunek {
     private int iloscWaluty = 0;
     private final List<Przedmiot> przedmioty = new ArrayList<>();
 
+    public void dodajWalute(int ilosc) {
+        this.iloscWaluty += ilosc;
+    }
+
     public void dodajPrzedmiot(Przedmiot przedmiot) {
         this.przedmioty.add(przedmiot);
     }

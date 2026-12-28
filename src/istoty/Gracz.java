@@ -1,6 +1,7 @@
 package istoty;
 
 import obiekty.bronie.Bron;
+import obiekty.przedmioty.Ekwipunek;
 import core.grafika.animacje.animacjegracza;
 import istoty.statystyki.StatystykiBazowe;
 
@@ -11,6 +12,7 @@ import core.Settings;
 import core.fizyka.Ruch;
 
 public class Gracz extends Istota implements KeyListener, MouseListener, MouseMotionListener, MouseWheelListener {
+    private final Ekwipunek ekwipunek = new Ekwipunek();
     private boolean wGore, wDol, wLewo, wPrawo;
     private int myszX, myszY, rozmiarEkranuX, rozmiarEkranuY;
     private animacjegracza animacje;
@@ -59,6 +61,10 @@ public class Gracz extends Istota implements KeyListener, MouseListener, MouseMo
     public void aktualizujRozmiarEkranu(int rozmiarEkranuX, int rozmiarEkranuY){
         this.rozmiarEkranuX = rozmiarEkranuX;
         this.rozmiarEkranuY = rozmiarEkranuY;
+    }
+
+    public void dodajWalute(int ilosc) {
+        this.ekwipunek.dodajWalute(ilosc);
     }
 
     @Override

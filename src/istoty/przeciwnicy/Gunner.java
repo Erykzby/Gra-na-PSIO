@@ -16,7 +16,8 @@ public class Gunner extends Przeciwnik {
             StatystykiBazowe.statystykiGunnera(),
             new Pistolet(),
             new AIGunnera(),
-            new AnimacjeGunnera()
+            new AnimacjeGunnera(),
+            Settings.Gunner.ILOSC_WALUTY_ZA_POKONANIE
         );
     }
 
