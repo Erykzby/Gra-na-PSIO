@@ -1,6 +1,5 @@
 package istoty;
 
-import Efekty.Efekty;
 import obiekty.bronie.Bron;
 import obiekty.przedmioty.Ekwipunek;
 import core.grafika.animacje.animacjegracza;
@@ -12,8 +11,8 @@ import java.awt.event.*;
 import core.Settings;
 import core.fizyka.Ruch;
 
-public class Gracz extends Istota implements KeyListener, MouseListener, MouseMotionListener, MouseWheelListener{
-    private final Ekwipunek ekwipunek = new Ekwipunek();
+public class Gracz extends Istota implements KeyListener, MouseListener, MouseMotionListener, MouseWheelListener {
+    public final Ekwipunek ekwipunek = new Ekwipunek();
     private boolean wGore, wDol, wLewo, wPrawo;
     private int myszX, myszY, rozmiarEkranuX, rozmiarEkranuY;
     private animacjegracza animacje;

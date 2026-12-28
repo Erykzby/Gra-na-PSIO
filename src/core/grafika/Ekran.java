@@ -7,6 +7,7 @@ import core.grafika.panele.PanelGry;
 import core.grafika.panele.PanelMenu;
 import core.grafika.panele.PanelStatystyka;
 import core.grafika.panele.UIPanel;
+import istoty.Gracz;
 import core.Klawiatura;
 
 import javax.swing.*;
@@ -74,7 +75,8 @@ public class Ekran extends JPanel {
             return;
         }
 
-        UI.aktualizuj(mapa.getGracz().statystyki.getHP());
+        Gracz gracz = mapa.getGracz();
+        UI.aktualizuj(gracz.statystyki.getHP());
 
         if (mapa.czyPrzegrana()) {
             Dziala = false;
