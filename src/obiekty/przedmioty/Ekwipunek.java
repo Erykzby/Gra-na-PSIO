@@ -24,20 +24,26 @@ public class Ekwipunek {
         this.iloscWaluty += ilosc;
     }
 
-    public int getIloscPrzedmiotu(TypPrzedmiotu typPrzedmiotu) {
-        return this.ilosciPrzemiotow.get(typPrzedmiotu);
-    }
-
     public void dodajPrzedmiot(TypPrzedmiotu typPrzedmiotu) {
-        int ilosc = this.getIloscPrzedmiotu(typPrzedmiotu);
-        this.ilosciPrzemiotow.replace(typPrzedmiotu, ilosc + 1);
+        this.zmienIloscPrzedmiotu(typPrzedmiotu, 1);
     }
 
-    public void uzyjPrzedmiotu(TypPrzedmiotu typPrzedmiotu, Statystyki statystykiDoModyfikacji) throws OutOfItemException {
+    public int getIloscPrzedmiotu(TypPrzedmiotu typPrzedmiotu) {
+        Integer ilosc = this.ilosciPrzemiotow.get(typPrzedmiotu);
+        return ilosc == null ? 0 : ilosc; // Zabezpieczenie przed NPE
+    }
+
+    private void zmienIloscPrzedmiotu(TypPrzedmiotu typPrzedmiotu, int oIle) {
+        int ilosc = this.getIloscPrzedmiotu(typPrzedmiotu);
+        this.ilosciPrzemiotow.put(typPrzedmiotu, ilosc + oIle);
+    }
+
+    public void uzyjPrzedmiotu(TypPrzedmiotu typPrzedmiotu, Statystyki statystyki) throws OutOfItemException {
         int ilosc = this.getIloscPrzedmiotu(typPrzedmiotu);
         if (ilosc <= 0)
             throw new OutOfItemException(typPrzedmiotu);
 
-        this.przedmioty.get(typPrzedmiotu).uzyj(statystykiDoModyfikacji);
+        this.przedmioty.get(typPrzedmiotu).uzyj(statystyki);
+        this.zmienIloscPrzedmiotu(typPrzedmiotu, -1);
     }
 }

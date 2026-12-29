@@ -2,6 +2,7 @@ package istoty;
 
 import obiekty.bronie.Bron;
 import obiekty.przedmioty.Ekwipunek;
+import obiekty.przedmioty.TypPrzedmiotu;
 import core.grafika.animacje.animacjegracza;
 import istoty.statystyki.StatystykiBazowe;
 
@@ -9,6 +10,7 @@ import java.awt.*;
 import java.awt.event.*;
 
 import core.Settings;
+import core.exceptions.OutOfItemException;
 import core.fizyka.Ruch;
 
 public class Gracz extends Istota implements KeyListener, MouseListener, MouseMotionListener, MouseWheelListener {
@@ -74,6 +76,25 @@ public class Gracz extends Istota implements KeyListener, MouseListener, MouseMo
         if (kod == KeyEvent.VK_S) this.wDol = true;
         if (kod == KeyEvent.VK_D) this.wPrawo = true;
         if (kod == KeyEvent.VK_A) this.wLewo = true;
+
+        // Używanie przedmiotu (1 - Leczący, 2 - Przyspieszający)
+        this.uzyjPrzedmiotu(switch (kod) {
+            case KeyEvent.VK_1 -> TypPrzedmiotu.LECZACY;
+            case KeyEvent.VK_2 -> TypPrzedmiotu.PRZYSPIESZAJACY;
+            default -> null;
+        });
+    }
+
+    private void uzyjPrzedmiotu(TypPrzedmiotu typPrzedmiotu) {
+        if (typPrzedmiotu == null)
+            return;
+
+        try {
+            this.ekwipunek.uzyjPrzedmiotu(typPrzedmiotu, statystyki);
+        } catch (OutOfItemException e) {
+            System.out.println(e.typBrakujacegoPrzedmiotu);
+            // TODO wyswietlenie informacji o braku przedmiotu, maybe animacja
+        }
     }
 
     @Override
