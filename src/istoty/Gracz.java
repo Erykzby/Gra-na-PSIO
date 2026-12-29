@@ -108,14 +108,14 @@ public class Gracz extends Istota implements KeyListener, MouseListener, MouseMo
         if(kierunek < 0){
             while(kierunek <0) {
                 if (zoom <= 0.5) zoom = 0.5;
-                else zoom -=0.1;
+                else zoom +=0.1;
                 kierunek++;
             }
         }
         else {
             while (kierunek > 0) {
                 if (zoom >= 4) zoom = 4;
-                else zoom +=0.1;
+                else zoom -=0.1;
                 kierunek--;
 
             }
