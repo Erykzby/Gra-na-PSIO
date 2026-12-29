@@ -51,9 +51,19 @@ public final class Settings {
         public static final int zaokrąglenie = 20;
     }
 
-    public static final class Bron{
-        public static final int obrazeniaPistoleta = 5;
+    public static final class Bron {
+        public static final int obrazeniaPistoletu = 5;
+        public static final int czasOdnowieniaPistoletu = 60;
+
         public static final int obrazeniaSnajperki = 20;
+        public static final int czasOdnowieniaSnajperki = 150;
+        public static final double mnoznikPredkosciSnajperki = 2.2;
+
+        public static final int obrazeniaShotguna = 4;
+        public static final int czasOdnowieniaShotguna = 90;
+        public static final double predkoscPociskuShotguna = 6.0;
+        public static final int liczbaPociskowShotguna = 5;
+        public static final double rozrzutKatShotguna = 30.0;
     }
 
     public static final class Przedmiot {

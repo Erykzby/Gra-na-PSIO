@@ -6,16 +6,8 @@ import obiekty.bronie.Bron;
 import obiekty.bronie.Pocisk;
 import java.util.List;
 //Logika bron.strzelaj():
-public class PojedynczyStrzal implements StrategiaStrzalu {
+public class PojedynczyStrzal extends AbstrakcyjnaStrategiaStrzalu {
     public List<Pocisk> strzelaj(Bron bron, Istota strzelajacy, int celX, int celY) {
-        return List.of(new Pocisk(
-                strzelajacy.getSrodekX(),
-                strzelajacy.getSrodekY(),
-                celX,
-                celY,
-                bron.getObrazenia(),
-                bron.getPredkoscPocisku(),
-                strzelajacy instanceof Gracz
-        ));
+        return List.of(utworzPocisk(bron, strzelajacy, celX, celY));
     }
 }
