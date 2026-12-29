@@ -1,9 +1,10 @@
 package obiekty.przedmioty;
 
+import core.Settings;
 import istoty.statystyki.TypStatystyk;
 
 public class PrzedmiotPrzyspieszajacy extends Przedmiot {
-    public PrzedmiotPrzyspieszajacy(int x, int y, String nazwa, int wartosc) {
-        super(x, y, nazwa, TypStatystyk.PREDKOSC, wartosc);
+    public PrzedmiotPrzyspieszajacy() {
+        super(TypPrzedmiotu.PRZYSPIESZAJACY, TypStatystyk.PREDKOSC, Settings.Przedmiot.PRZYSPIESZAJACY_DODAWANA_PREDKOSC);
     }
 }
