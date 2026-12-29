@@ -64,6 +64,11 @@ public final class Settings {
         public static final double predkoscPociskuShotguna = 6.0;
         public static final int liczbaPociskowShotguna = 5;
         public static final double rozrzutKatShotguna = 30.0;
+
+        public static final int obrazeniaPierscieniowki = 6;
+        public static final int czasOdnowieniaPierscieniowki = 120;
+        public static final double predkoscPociskuPierscieniowki = 5.5;
+        public static final int liczbaPociskowPierscieniowki = 16;
     }
 
     public static final class Przedmiot {
