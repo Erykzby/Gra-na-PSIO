@@ -1,6 +1,7 @@
 package core.fizyka;
 
 import istoty.Gracz;
+import obiekty.przeszkody.Bloto;
 import obiekty.przeszkody.Przeszkoda;
 import obiekty.przeszkody.Pulapka;
 
@@ -21,14 +22,26 @@ public class SilnikPrzeszkod implements PodSilnikFizyczny{
 
 
     private void sprawdzKolizjeZGraczem() {
-        for(Przeszkoda przeszkoda : this.przeszkody){
+        for(Przeszkoda przeszkoda : this.przeszkody) {
             if (this.czyKolizja(przeszkoda, gracz)) {
-                if (przeszkoda instanceof Pulapka efekt){
+                if (przeszkoda instanceof Pulapka efekt) {
                     efekt.zastosujEfekt(gracz);
                 }
-        }
+            }else{
+                sprawdzWyjscieZblota(przeszkoda);
+            }
 
         }
+    }
+
+    private void sprawdzWyjscieZblota(Przeszkoda przeszkoda){
+        if(!this.czyKolizja(przeszkoda, gracz)){
+            if(przeszkoda instanceof Bloto bloto && przeszkoda.getCzyBylaKolizja() == true){
+                bloto.usunEfekt(this.gracz);
+            }
+        }
+
+
     }
 
     private boolean czyKolizja(Przeszkoda przeszkoda, Gracz gracz) {

@@ -26,4 +26,12 @@ public abstract class Pulapka extends Przeszkoda{
 
     public void rysuj(Graphics2D g) {
     }
+
+    public void setCzasOdnowienia(int czasOdnowienia) {
+        this.czasOdnowienia = czasOdnowienia;
+    }
+
+    public void setCzasOstatniejAktywacji(long czasOstatniejAktywacji) {
+        this.czasOstatniejAktywacji = czasOstatniejAktywacji;
+    }
 }

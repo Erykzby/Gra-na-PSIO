@@ -26,6 +26,11 @@ public class Ciernie extends Pulapka {
 
     }
 
+    void usunEfekt(Gracz gracz) {
+        this.setCzyBylaKolizja(false);
+    }
+
+
     public int getObrazenia() {
         return obrazenia;
     }

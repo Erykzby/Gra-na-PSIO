@@ -67,8 +67,8 @@ public final class Settings {
         }
         public static final class Bloto{
             public static final int zmianaPredkosci = 3;
-            public static final int szerokosc = 50;
-            public static final int dlugosc = 50;
+            public static final int szerokosc = 150;
+            public static final int dlugosc = 150;
             public static final int czasOdnowienia = 10000;
         }
         public static final class Ciernie{

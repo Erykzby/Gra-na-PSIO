@@ -6,12 +6,10 @@ import istoty.Gracz;
 import java.awt.*;
 
 // zmniejsza prędkość gracza lub zmiania kierunki ruchu
-public class Bloto extends Pulapka {
-    private double zmianaPredkosci;
+public class Bloto extends Pulapka implements PulapkaJednorazowa{
 
     public Bloto(int x, int y){
         super(x, y, Settings.Przeszkody.Bloto.szerokosc, Settings.Przeszkody.Bloto.dlugosc, "src/core/grafika/images/Błoto.png", Settings.Przeszkody.Bloto.czasOdnowienia);
-        this.zmianaPredkosci = Settings.Przeszkody.Bloto.zmianaPredkosci;
     }
 
     @Override
@@ -30,6 +28,11 @@ public class Bloto extends Pulapka {
             this.setCzyBylaKolizja(true);
         }
 
+    }
+    public void usunEfekt(Gracz gracz){
+        gracz.statystyki.zmienPredkosc(Settings.Przeszkody.Bloto.zmianaPredkosci);
+        this.setCzyBylaKolizja(false);
+        this.setCzasOstatniejAktywacji(0);
     }
 
 }
