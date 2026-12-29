@@ -88,14 +88,14 @@ public abstract class Istota implements Serializable {
         return this.pociskiDoWystrzelenia.poll();
     }
 
-    // Jeśli można wystrzelić pocisk to dodajemy go do kolejki
+    // Jeśli można wystrzelic pocisk to dodajemy go do kolejki
     public void sprobujWystrzelicPocisk(int celX, int celY) {
-        // Cooldown zablokował strzał
+        // Cooldown zablokował strzał
         if (this.licznikKlatekDoStrzalu < this.bron.getCzasOdnowienia()) {
             return;
         }
 
         this.licznikKlatekDoStrzalu = 0;
-        this.pociskiDoWystrzelenia.add(this.bron.strzelaj(this, celX, celY));
-    }
+        this.pociskiDoWystrzelenia.addAll(this.bron.strzelajWiele(this, celX, celY));
+    }//addAll, żeby obsłużyć też strategie wielopociskowe
 }
