@@ -4,7 +4,7 @@ import core.Settings;
 import core.grafika.animacje.AnimacjeShotgunnera;
 import istoty.AI.AIShotgunnera;
 import istoty.statystyki.StatystykiBazowe;
-import obiekty.bronie.Pistolet;
+import obiekty.bronie.Shotgun;
 
 public class Shotgunner extends Przeciwnik {
     public Shotgunner(int x, int y) {
@@ -14,7 +14,7 @@ public class Shotgunner extends Przeciwnik {
             Settings.Shotgunner.ROZMIAR,
             Settings.Shotgunner.ROZMIAR,
             StatystykiBazowe.statystykiShotgunnera(),
-            new Pistolet(), // TODO: do podmiany na shotguna po jego implementacji
+            new Shotgun(),
             new AIShotgunnera(),
             new AnimacjeShotgunnera(),
             Settings.Shotgunner.ILOSC_WALUTY_ZA_POKONANIE
