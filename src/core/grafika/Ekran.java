@@ -2,7 +2,6 @@ package core.grafika;
 
 import core.Mapa;
 import core.Mysz;
-import core.Settings;
 import core.grafika.panele.PanelGry;
 import core.grafika.panele.PanelMenu;
 import core.grafika.panele.PanelStatystyka;
@@ -44,7 +43,7 @@ public class Ekran extends JPanel {
         silnikGraficzny.dodajPanel("statystyka", panelStatystyki);
         silnikGraficzny.zmienPanel("menu");
 
-        UI = new UIGracza(mapa.getGracz().statystyki.getHP(), mapa.getGracz().getEfekty());
+        UI = new UIGracza(mapa.getGracz().statystyki.getHP(), mapa.getGracz().getEfekty(), mapa.getGracz().ekwipunek);
         this.add(UI, BorderLayout.CENTER);
         UI.setVisible(false);
         Dziala = true;

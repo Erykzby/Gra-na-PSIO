@@ -2,6 +2,7 @@ package core.grafika;
 
 import Efekty.Efekty;
 import Efekty.EfektyObserwator;
+import obiekty.przedmioty.Ekwipunek;
 import Efekty.Efekt;
 
 import javax.imageio.ImageIO;
@@ -14,6 +15,7 @@ import java.util.HashMap;
 import java.util.Map;
 
 public class UIGracza extends JPanel implements EfektyObserwator {
+    private final PanelEkwipunku panelEkwipunku;
     private final Efekty efekty;
     private JProgressBar HPgracza;
     private final int maxHP;
@@ -22,9 +24,10 @@ public class UIGracza extends JPanel implements EfektyObserwator {
     private Map<String, ImageIcon> ikonyEfektow = new HashMap<>();
     private JPanel dolnyPasek;
 
-    public UIGracza(int hpgracza, Efekty efekty) {
+    public UIGracza(int hpgracza, Efekty efekty, Ekwipunek ekwipunek) {
         this.aktualneHP = hpgracza;
         this.maxHP = hpgracza;
+        this.panelEkwipunku = new PanelEkwipunku(ekwipunek);
 
         this.efekty = efekty;
         this.efekty.dodajObserwatora(this);
@@ -35,6 +38,7 @@ public class UIGracza extends JPanel implements EfektyObserwator {
 
         panelEfektow = new JPanel(new FlowLayout(FlowLayout.RIGHT, 0, 5));
         dolnyPasek.add(panelEfektow);
+        dolnyPasek.add(this.panelEkwipunku);
 
         dolnyPasek.setOpaque(false); // przezroczystość paska (tak, każdy element musi mieć to powiedziane osobno)
         panelEfektow.setOpaque(false);
