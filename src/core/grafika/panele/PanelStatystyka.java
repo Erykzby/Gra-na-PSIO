@@ -6,7 +6,7 @@ import core.grafika.PrzyciskWMenu;
 
 import java.awt.*;
 
-public class PanelStatystyka extends UIPanel{
+public class PanelStatystyka implements UIPanel{
     private Ekran ekran;
     private PrzyciskWMenu przyciskCofnij;
 

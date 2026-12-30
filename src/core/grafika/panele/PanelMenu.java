@@ -7,7 +7,7 @@ import core.grafika.PrzyciskWMenu;
 
 import java.awt.*;
 
-public class PanelMenu extends UIPanel {
+public class PanelMenu implements UIPanel {
     private PrzyciskWMenu przyciskGraj;
     private PrzyciskWMenu przyciskWyjdz;
     private PrzyciskWMenu przyciskStatystyka;

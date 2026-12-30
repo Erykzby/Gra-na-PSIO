@@ -1,16 +1,20 @@
 package istoty;
 
+import Efekty.Efekty;
 import core.fizyka.Ruch;
 import obiekty.bronie.Pocisk;
 import obiekty.bronie.Bron;
 import istoty.statystyki.Statystyki;
+import Efekty.EfektyObserwator;
+import Efekty.Efekt;
 
 import java.awt.*;
 import java.io.Serializable;
 import java.util.ArrayDeque;
 import java.util.Queue;
 
-public abstract class Istota implements Serializable {
+
+public abstract class Istota implements Serializable, EfektyObserwator {
     protected int x;
     protected int y;
     protected int szerokosc;
@@ -22,6 +26,8 @@ public abstract class Istota implements Serializable {
     protected Queue<Pocisk> pociskiDoWystrzelenia = new ArrayDeque<>();
     protected int licznikKlatekDoStrzalu = 0;
 
+    protected Efekty efekty;
+
     public Istota(int x, int y, int szerokosc, int wysokosc, Statystyki statystyki, Bron bron) {
         this.x = x;
         this.y = y;
@@ -30,6 +36,8 @@ public abstract class Istota implements Serializable {
         this.statystyki = statystyki;
         this.bron = bron;
         this.hitbox = new Rectangle(this.x, this.y, szerokosc, wysokosc);
+        this.efekty = new Efekty();
+        this.efekty.dodajObserwatora(this);
     }
 
     // Zwraca ruch jaki dana istota chce wykonać
@@ -86,6 +94,15 @@ public abstract class Istota implements Serializable {
 
     public Pocisk pobierzPociskDoWystrzelenia() {
         return this.pociskiDoWystrzelenia.poll();
+    }
+
+    public Efekty getEfekty() { return efekty; }
+
+    public void zmienionoEfekt(Efekty efekty) {
+        this.statystyki.resetujPredkosc();
+        for(Efekt efekt : efekty.getAktywneEfekty()){
+            efekt.zastosujEfekt(this);
+        }
     }
 
     // Jeśli można wystrzelic pocisk to dodajemy go do kolejki

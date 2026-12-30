@@ -43,7 +43,7 @@ public class Ekran extends JPanel {
         silnikGraficzny.dodajPanel("statystyka", panelStatystyki);
         silnikGraficzny.zmienPanel("menu");
 
-        UI = new UIGracza(mapa.getGracz().statystyki.getHP());
+        UI = new UIGracza(mapa.getGracz().statystyki.getHP(), mapa.getGracz().getEfekty());
         this.add(UI, BorderLayout.CENTER);
         UI.setVisible(false);
         Dziala = true;

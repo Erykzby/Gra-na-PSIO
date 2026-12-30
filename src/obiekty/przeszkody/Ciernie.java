@@ -23,15 +23,9 @@ public class Ciernie extends Pulapka {
     @Override
     void aktywujEfekt(Gracz gracz) {
         gracz.zadajObrazenia(this.obrazenia);
-
     }
 
-    void usunEfekt(Gracz gracz) {
+    void zdejmijEfekt(Gracz gracz) {
         this.setCzyBylaKolizja(false);
-    }
-
-
-    public int getObrazenia() {
-        return obrazenia;
     }
 }

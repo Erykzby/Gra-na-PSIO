@@ -1,12 +1,15 @@
 package obiekty.przeszkody;
 
+import Efekty.Efekt;
+import Efekty.Spowolnienie;
 import core.Settings;
 import istoty.Gracz;
 
 import java.awt.*;
 
 // zmniejsza prędkość gracza lub zmiania kierunki ruchu
-public class Bloto extends Pulapka implements PulapkaJednorazowa{
+public class Bloto extends Pulapka {
+    Efekt spowolnienie = new Spowolnienie();
 
     public Bloto(int x, int y){
         super(x, y, Settings.Przeszkody.Bloto.szerokosc, Settings.Przeszkody.Bloto.dlugosc, "src/core/grafika/images/Błoto.png", Settings.Przeszkody.Bloto.czasOdnowienia);
@@ -17,22 +20,14 @@ public class Bloto extends Pulapka implements PulapkaJednorazowa{
         if (this.getSprite() != null) {
             g.drawImage(getSprite(), getX(), getY(), getSzerokosc(), getDlugosc(), null);
         }
-
     }
-
 
     @Override
     void aktywujEfekt(Gracz gracz) {
-        if(!getCzyBylaKolizja()){
-            gracz.statystyki.zmienPredkosc(-Settings.Przeszkody.Bloto.zmianaPredkosci);
-            this.setCzyBylaKolizja(true);
-        }
-
+        gracz.getEfekty().dodajEfekt(spowolnienie);
     }
-    public void usunEfekt(Gracz gracz){
-        gracz.statystyki.zmienPredkosc(Settings.Przeszkody.Bloto.zmianaPredkosci);
-        this.setCzyBylaKolizja(false);
-        this.setCzasOstatniejAktywacji(0);
+    public void zdejmijEfekt(Gracz gracz){
+       gracz.getEfekty().usunEfekt(spowolnienie);
     }
 
 }

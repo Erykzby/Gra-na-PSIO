@@ -13,7 +13,7 @@ import java.io.File;
 import java.io.IOException;
 import java.util.ArrayList;
 
-public class PanelGry extends UIPanel {
+public class PanelGry implements UIPanel {
     private Gracz gracz;
     private ArrayList<Przeciwnik> przeciwnicy;
     private ArrayList<Pocisk> pociski;
@@ -60,6 +60,10 @@ public class PanelGry extends UIPanel {
         g2d.dispose();
 
 
+    }
+
+    @Override
+    public void sprawdzKlikniecie(int x, int y) {
     }
 
     private void rysujTlo(Graphics2D g2d) {

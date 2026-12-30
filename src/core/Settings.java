@@ -11,7 +11,7 @@ public final class Settings {
     }
 
     public static final class Gracz {
-        public static final int MAX_HP = 1000000;
+        public static final int MAX_HP = 100;
         public static final int ROZMIAR = 40;
         public static final int PREDKOSC = 5;
     }
@@ -84,7 +84,7 @@ public final class Settings {
             public static final int zmianaPredkosci = 3;
             public static final int szerokosc = 150;
             public static final int dlugosc = 150;
-            public static final int czasOdnowienia = 10000;
+            public static final int czasOdnowienia = 1;
         }
         public static final class Ciernie{
             public static final int szerokosc = 50;

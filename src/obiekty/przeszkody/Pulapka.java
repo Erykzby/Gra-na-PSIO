@@ -22,6 +22,12 @@ public abstract class Pulapka extends Przeszkoda{
         }
     }
 
+    public void usunEfekt(Gracz gracz){
+        zdejmijEfekt(gracz);
+    }
+
+    abstract void zdejmijEfekt(Gracz gracz);
+
     abstract void aktywujEfekt(Gracz gracz);
 
     public void rysuj(Graphics2D g) {

@@ -8,6 +8,7 @@ import java.util.ArrayList;
 
 import core.fizyka.SilnikFizyczny;
 import obiekty.przeszkody.Przeszkoda;
+import obiekty.przeszkody.Pulapka;
 
 public class Mapa {
     private boolean czyGraAktywna = false;

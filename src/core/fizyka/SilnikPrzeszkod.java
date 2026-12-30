@@ -1,7 +1,6 @@
 package core.fizyka;
 
 import istoty.Gracz;
-import obiekty.przeszkody.Bloto;
 import obiekty.przeszkody.Przeszkoda;
 import obiekty.przeszkody.Pulapka;
 
@@ -10,6 +9,8 @@ import java.util.List;
 public class SilnikPrzeszkod implements PodSilnikFizyczny{
     private Gracz gracz;
     private List<Przeszkoda> przeszkody;
+    private Pulapka aktywnaPulapka = null;
+    private boolean naPulapce = false;
 
     public SilnikPrzeszkod(Gracz gracz, List<Przeszkoda> przeszkody){
         this.gracz = gracz;
@@ -20,28 +21,21 @@ public class SilnikPrzeszkod implements PodSilnikFizyczny{
         sprawdzKolizjeZGraczem();
     }
 
-
     private void sprawdzKolizjeZGraczem() {
-        for(Przeszkoda przeszkoda : this.przeszkody) {
+        this.naPulapce = false;
+        for (Przeszkoda przeszkoda : this.przeszkody) {
             if (this.czyKolizja(przeszkoda, gracz)) {
-                if (przeszkoda instanceof Pulapka efekt) {
-                    efekt.zastosujEfekt(gracz);
+                if (przeszkoda instanceof Pulapka zEfektem) {
+                    zEfektem.zastosujEfekt(gracz);
+                    aktywnaPulapka = zEfektem;
+                    naPulapce = true;
                 }
-            }else{
-                sprawdzWyjscieZblota(przeszkoda);
-            }
-
-        }
-    }
-
-    private void sprawdzWyjscieZblota(Przeszkoda przeszkoda){
-        if(!this.czyKolizja(przeszkoda, gracz)){
-            if(przeszkoda instanceof Bloto bloto && przeszkoda.getCzyBylaKolizja() == true){
-                bloto.usunEfekt(this.gracz);
             }
         }
-
-
+        if (!naPulapce && aktywnaPulapka != null) {
+            aktywnaPulapka.usunEfekt(gracz);
+            aktywnaPulapka = null;
+        }
     }
 
     private boolean czyKolizja(Przeszkoda przeszkoda, Gracz gracz) {

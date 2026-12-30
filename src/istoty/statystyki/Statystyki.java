@@ -2,9 +2,11 @@ package istoty.statystyki;
 
 public class Statystyki {
     private int predkosc, HP;
+    private int predkoscDo;
 
     public Statystyki(int predkosc, int HP) {
         this.predkosc = predkosc;
+        this.predkoscDo = this.predkosc;
         this.HP = HP;
     }
 
@@ -32,6 +34,10 @@ public class Statystyki {
 
     public void mnoznikNaPredkosc(double mnoznik) {
         this.predkosc *= mnoznik;
+    }
+
+    public void resetujPredkosc() {
+        this.predkosc = this.predkoscDo;
     }
 
     public void mnoznikNaWszystko(double mnoznik) {
