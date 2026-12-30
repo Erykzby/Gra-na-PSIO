@@ -72,7 +72,7 @@ public final class Settings {
     }
 
     public static final class Przedmiot {
-        public static final int ROZMIAR = 50;
+        public static final int ROZMIAR = 80;
         public static final int LECZACY_DODWANE_HP = 30;
         public static final int PRZYSPIESZAJACY_DODAWANA_PREDKOSC = 2;
     }

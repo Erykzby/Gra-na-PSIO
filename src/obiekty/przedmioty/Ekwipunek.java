@@ -28,6 +28,11 @@ public class Ekwipunek {
         this.zmienIloscPrzedmiotu(typPrzedmiotu, 1);
     }
 
+    public void dodajPrzedmiot(TypPrzedmiotu typPrzedmiotu, int ile) {
+        if (ile > 0)
+            this.zmienIloscPrzedmiotu(typPrzedmiotu, ile);
+    }
+
     public int getIloscPrzedmiotu(TypPrzedmiotu typPrzedmiotu) {
         Integer ilosc = this.ilosciPrzemiotow.get(typPrzedmiotu);
         return ilosc == null ? 0 : ilosc; // Zabezpieczenie przed NPE

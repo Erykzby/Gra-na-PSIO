@@ -60,11 +60,11 @@ public class UIGracza extends JPanel implements EfektyObserwator {
 
         double procent = (double) hpgracza / maxHP;
         if (procent > 0.6) {
-            HPgracza.setForeground(new Color(0x00D000));
+            HPgracza.setForeground(new Color(0x00D000)); // zielony
         } else if (procent > 0.3) {
-            HPgracza.setForeground(Color.YELLOW);
+            HPgracza.setForeground(new Color(0xC5C500)); // żółty
         } else {
-            HPgracza.setForeground(Color.RED);
+            HPgracza.setForeground(new Color(0xD00000)); // czerwony
         }
 
         this.panelEkwipunku.aktualizuj();

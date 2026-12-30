@@ -3,6 +3,7 @@ package core.grafika;
 import javax.imageio.ImageIO;
 import javax.swing.*;
 
+import core.Settings;
 import obiekty.przedmioty.Ekwipunek;
 import obiekty.przedmioty.TypPrzedmiotu;
 
@@ -20,7 +21,7 @@ public class PanelEkwipunku extends JPanel {
 
     public PanelEkwipunku(Ekwipunek ekwipunek) {
         this.ekwipunek = ekwipunek;
-        
+
         this.zaladujIkonyPrzedmiotow();
         this.stworzPanelePrzedmiotow();
 
@@ -30,8 +31,8 @@ public class PanelEkwipunku extends JPanel {
 
     private void zaladujIkonyPrzedmiotow() {
         final Map<TypPrzedmiotu, String> sciezkiDoIkonPrzedmiotow = new EnumMap<>(TypPrzedmiotu.class);
-        sciezkiDoIkonPrzedmiotow.put(TypPrzedmiotu.LECZACY, "src/core/grafika/images/Ciernie.png");
-        sciezkiDoIkonPrzedmiotow.put(TypPrzedmiotu.PRZYSPIESZAJACY, "src/core/grafika/images/Błoto.png");
+        sciezkiDoIkonPrzedmiotow.put(TypPrzedmiotu.LECZACY, "src/core/grafika/images/przedmioty/barszcz.png");
+        sciezkiDoIkonPrzedmiotow.put(TypPrzedmiotu.PRZYSPIESZAJACY, "src/core/grafika/images/przedmioty/schabowy.png");
 
         for (TypPrzedmiotu typPrzedmiotu : sciezkiDoIkonPrzedmiotow.keySet()) {
             this.zaladujIkonePrzedmiotu(typPrzedmiotu, sciezkiDoIkonPrzedmiotow.get(typPrzedmiotu));
@@ -41,7 +42,7 @@ public class PanelEkwipunku extends JPanel {
     private void zaladujIkonePrzedmiotu(TypPrzedmiotu typPrzedmiotu, String sciezka) {
         try {
             BufferedImage obraz = ImageIO.read(new File(sciezka));
-            Image przeskalowanyObraz = obraz.getScaledInstance(40, 40, Image.SCALE_SMOOTH);
+            Image przeskalowanyObraz = obraz.getScaledInstance(Settings.Przedmiot.ROZMIAR,Settings.Przedmiot.ROZMIAR, Image.SCALE_SMOOTH);
             this.ikonyPrzedmiotow.put(typPrzedmiotu, new ImageIcon(przeskalowanyObraz));
         } catch (IOException e) {
             e.printStackTrace();
