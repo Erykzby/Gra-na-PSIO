@@ -32,9 +32,12 @@ public class UIGracza extends JPanel implements EfektyObserwator {
         this.efekty = efekty;
         this.efekty.dodajObserwatora(this);
 
-        setLayout(new BorderLayout()); // potrzebne by mieć kontrolę nad tym gdzie będą się znajdowały poszczegółne elementy UI
+        setLayout(new BorderLayout()); // potrzebne by mieć kontrolę nad tym gdzie będą się znajdowały poszczegółne
+                                       // elementy UI
         setOpaque(false); // przezroczystość ui
-        dolnyPasek = new JPanel(new FlowLayout(FlowLayout.RIGHT, 0, 5)); // deklaracja paska z danymi, ustawienie go by dodawał dane (HP, ilość przeciwnokow itp) od lewej do prawej
+        dolnyPasek = new JPanel(new FlowLayout(FlowLayout.RIGHT, 0, 5)); // deklaracja paska z danymi, ustawienie go by
+                                                                         // dodawał dane (HP, ilość przeciwnokow itp) od
+                                                                         // lewej do prawej
 
         panelEfektow = new JPanel(new FlowLayout(FlowLayout.RIGHT, 0, 5));
         dolnyPasek.add(panelEfektow);
@@ -57,37 +60,40 @@ public class UIGracza extends JPanel implements EfektyObserwator {
 
         double procent = (double) hpgracza / maxHP;
         if (procent > 0.6) {
-            HPgracza.setForeground(Color.GREEN);
+            HPgracza.setForeground(new Color(0x00D000));
         } else if (procent > 0.3) {
             HPgracza.setForeground(Color.YELLOW);
         } else {
             HPgracza.setForeground(Color.RED);
         }
+
+        this.panelEkwipunku.aktualizuj();
     }
 
     @Override
     public void zmienionoEfekt(Efekty efekty) {
-            panelEfektow.removeAll();
+        panelEfektow.removeAll();
 
-            for (Efekt efekt : efekty.getAktywneEfekty()) {
-                String nazwa = efekt.getClass().getSimpleName();
-                ImageIcon ikona = ikonyEfektow.get(nazwa);
+        for (Efekt efekt : efekty.getAktywneEfekty()) {
+            String nazwa = efekt.getClass().getSimpleName();
+            ImageIcon ikona = ikonyEfektow.get(nazwa);
 
-                if (ikona != null) {
-                    JLabel labelIkony = new JLabel(ikona);
-                    labelIkony.setToolTipText(nazwa); //po najechaniu na ikone wyświetla ten tekst
-                    panelEfektow.add(labelIkony);
-                }
+            if (ikona != null) {
+                JLabel labelIkony = new JLabel(ikona);
+                labelIkony.setToolTipText(nazwa); // po najechaniu na ikone wyświetla ten tekst
+                panelEfektow.add(labelIkony);
             }
-            panelEfektow.revalidate();
-            panelEfektow.repaint();;
+        }
+        panelEfektow.revalidate();
+        panelEfektow.repaint();
+        ;
     }
 
-    private void zaladujIkony(){
+    private void zaladujIkony() {
         dodajIkone("Spowolnienie", "src/core/grafika/images/efekty/spowolnienie.png");
     }
 
-    public void dodajIkone(String nazwaEfektu, String droga){
+    public void dodajIkone(String nazwaEfektu, String droga) {
         BufferedImage ikona = pobierzObrazek(droga);
         Image ikonaFormatowana = ikona.getScaledInstance(80, 40, Image.SCALE_SMOOTH);
         ikonyEfektow.put(nazwaEfektu, new ImageIcon(ikonaFormatowana));
@@ -102,12 +108,12 @@ public class UIGracza extends JPanel implements EfektyObserwator {
         }
     }
 
-    private void dodajPasekHP(){
+    private void dodajPasekHP() {
         this.HPgracza = new JProgressBar(0, maxHP);
         this.HPgracza.setStringPainted(true);
         this.HPgracza.setBorderPainted(true);
         this.HPgracza.setPreferredSize(new Dimension(200, 50));
-        this.HPgracza.setBackground(Color.GREEN);
+        this.HPgracza.setBackground(Color.DARK_GRAY);
         this.HPgracza.setString("HP: " + this.aktualneHP + " / " + maxHP);
         dolnyPasek.add(HPgracza);
     }
