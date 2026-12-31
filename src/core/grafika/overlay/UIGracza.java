@@ -1,4 +1,4 @@
-package core.grafika;
+package core.grafika.overlay;
 
 import Efekty.Efekty;
 import Efekty.EfektyObserwator;

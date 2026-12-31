@@ -2,6 +2,7 @@ package core.grafika;
 
 import core.Mapa;
 import core.Mysz;
+import core.grafika.overlay.UIGracza;
 import core.grafika.panele.PanelGry;
 import core.grafika.panele.PanelMenu;
 import core.grafika.panele.PanelStatystyka;

@@ -1,4 +1,4 @@
-package core.grafika;
+package core.grafika.overlay;
 
 import javax.imageio.ImageIO;
 import javax.swing.*;
@@ -17,6 +17,7 @@ import java.util.Map;
 public class PanelEkwipunku extends JPanel {
     private final Map<TypPrzedmiotu, ImageIcon> ikonyPrzedmiotow = new EnumMap<>(TypPrzedmiotu.class);
     private final Map<TypPrzedmiotu, PanelPrzedmiotu> panelePrzedmiotow = new EnumMap<>(TypPrzedmiotu.class);
+    private final PanelWaluty panelWaluty;
     private final Ekwipunek ekwipunek;
 
     public PanelEkwipunku(Ekwipunek ekwipunek) {
@@ -24,6 +25,8 @@ public class PanelEkwipunku extends JPanel {
 
         this.zaladujIkonyPrzedmiotow();
         this.stworzPanelePrzedmiotow();
+        this.panelWaluty = new PanelWaluty(this.ekwipunek.getIloscWaluty());
+        super.add(panelWaluty);
 
         super.setLayout(new FlowLayout(FlowLayout.RIGHT, 5, 0));
         super.setOpaque(false);
@@ -63,6 +66,7 @@ public class PanelEkwipunku extends JPanel {
     }
 
     protected void aktualizuj() {
+        this.panelWaluty.aktualizuj(this.ekwipunek.getIloscWaluty());
         for (TypPrzedmiotu typPrzedmiotu : TypPrzedmiotu.values()) {
             int ilosc = this.ekwipunek.getIloscPrzedmiotu(typPrzedmiotu);
             this.panelePrzedmiotow.get(typPrzedmiotu).aktualizuj(ilosc);
