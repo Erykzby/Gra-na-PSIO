@@ -66,8 +66,6 @@ public class UIGracza extends JPanel implements EfektyObserwator {
         } else {
             HPgracza.setForeground(new Color(0xD00000)); // czerwony
         }
-
-        this.panelEkwipunku.aktualizuj();
     }
 
     @Override

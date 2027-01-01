@@ -5,16 +5,16 @@ import javax.swing.*;
 
 import core.Settings;
 import obiekty.przedmioty.Ekwipunek;
+import obiekty.przedmioty.ObserwatorEkwipunku;
 import obiekty.przedmioty.TypPrzedmiotu;
 
 import java.awt.*;
-import java.awt.image.BufferedImage;
 import java.io.File;
 import java.io.IOException;
 import java.util.EnumMap;
 import java.util.Map;
 
-public class PanelEkwipunku extends JPanel {
+public class PanelEkwipunku extends JPanel implements ObserwatorEkwipunku {
     private final Map<TypPrzedmiotu, ImageIcon> ikonyPrzedmiotow = new EnumMap<>(TypPrzedmiotu.class);
     private final Map<TypPrzedmiotu, PanelPrzedmiotu> panelePrzedmiotow = new EnumMap<>(TypPrzedmiotu.class);
     private final PanelWaluty panelWaluty;
@@ -22,6 +22,7 @@ public class PanelEkwipunku extends JPanel {
 
     public PanelEkwipunku(Ekwipunek ekwipunek) {
         this.ekwipunek = ekwipunek;
+        this.ekwipunek.dodajObserwatoraEkwipunku(this);
 
         this.zaladujIkonyPrzedmiotow();
         this.stworzPanelePrzedmiotow();
@@ -44,8 +45,9 @@ public class PanelEkwipunku extends JPanel {
 
     private void zaladujIkonePrzedmiotu(TypPrzedmiotu typPrzedmiotu, String sciezka) {
         try {
-            BufferedImage obraz = ImageIO.read(new File(sciezka));
-            Image przeskalowanyObraz = obraz.getScaledInstance(Settings.Przedmiot.ROZMIAR,Settings.Przedmiot.ROZMIAR, Image.SCALE_SMOOTH);
+            Image obraz = ImageIO.read(new File(sciezka));
+            Image przeskalowanyObraz = obraz.getScaledInstance(Settings.Przedmiot.ROZMIAR, Settings.Przedmiot.ROZMIAR,
+                    Image.SCALE_SMOOTH);
             this.ikonyPrzedmiotow.put(typPrzedmiotu, new ImageIcon(przeskalowanyObraz));
         } catch (IOException e) {
             e.printStackTrace();
@@ -65,11 +67,28 @@ public class PanelEkwipunku extends JPanel {
         }
     }
 
-    protected void aktualizuj() {
+    @Override
+    public void brakPrzedmiotu(TypPrzedmiotu typPrzedmiotu) {
+        this.panelePrzedmiotow.get(typPrzedmiotu).probaUzyciaBrakujacegoPrzedmiotu();
+    }
+
+    @Override
+    public void dodanoPrzedmiot(TypPrzedmiotu typPrzedmiotu) {
+        this.zmianaIlosciPrzedmiotu(typPrzedmiotu);
+    }
+
+    @Override
+    public void uzytoPrzedmiotu(TypPrzedmiotu typPrzedmiotu) {
+        this.zmianaIlosciPrzedmiotu(typPrzedmiotu);
+    }
+
+    private void zmianaIlosciPrzedmiotu(TypPrzedmiotu typPrzedmiotu) {
+        int ilosc = this.ekwipunek.getIloscPrzedmiotu(typPrzedmiotu);
+        this.panelePrzedmiotow.get(typPrzedmiotu).aktualizujIlosc(ilosc);
+    }
+
+    @Override
+    public void zmianaIlosciWaluty() {
         this.panelWaluty.aktualizuj(this.ekwipunek.getIloscWaluty());
-        for (TypPrzedmiotu typPrzedmiotu : TypPrzedmiotu.values()) {
-            int ilosc = this.ekwipunek.getIloscPrzedmiotu(typPrzedmiotu);
-            this.panelePrzedmiotow.get(typPrzedmiotu).aktualizuj(ilosc);
-        }
     }
 }
