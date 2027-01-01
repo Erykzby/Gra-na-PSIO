@@ -10,7 +10,6 @@ import java.awt.*;
 import java.awt.event.*;
 
 import core.Settings;
-import core.exceptions.OutOfItemException;
 import core.fizyka.Ruch;
 
 public class Gracz extends Istota implements KeyListener, MouseListener, MouseMotionListener, MouseWheelListener {
@@ -86,15 +85,8 @@ public class Gracz extends Istota implements KeyListener, MouseListener, MouseMo
     }
 
     private void uzyjPrzedmiotu(TypPrzedmiotu typPrzedmiotu) {
-        if (typPrzedmiotu == null)
-            return;
-
-        try {
-            this.ekwipunek.uzyjPrzedmiotu(typPrzedmiotu, statystyki);
-        } catch (OutOfItemException e) {
-            System.out.println(e.typBrakujacegoPrzedmiotu);
-            // TODO wyswietlenie informacji o braku przedmiotu, maybe animacja
-        }
+        if (typPrzedmiotu != null)
+            this.ekwipunek.uzyjPrzedmiotu(typPrzedmiotu, this.statystyki);
     }
 
     @Override
